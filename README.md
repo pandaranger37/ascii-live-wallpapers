@@ -1,10 +1,10 @@
 # ASCII Live Wallpapers · Vol. 1
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Play_in_Browser-1f6feb?style=for-the-badge)](https://pandaranger37.github.io/ascii-live-wallpapers/)
-[![Based on stackedlol/ascii-sharks](https://img.shields.io/badge/Based_on-stackedlol%2Fascii--sharks-0969da?style=for-the-badge&logo=github)](https://github.com/stackedlol/ascii-sharks)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2ea043?style=for-the-badge)](./LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Pure_Canvas_2D-Zero_Dependencies-8957e5?style=for-the-badge)](#quick-start)
-[![Wallpaper Engine](https://img.shields.io/badge/Wallpaper_Engine-Web_Ready-f0883e?style=for-the-badge)](#use-in-wallpaper-engine)
+[![Live Demo](./previews/badges/live-demo.svg)](https://pandaranger37.github.io/ascii-live-wallpapers/)
+[![Based on stackedlol/ascii-sharks](./previews/badges/based-on.svg)](https://github.com/stackedlol/ascii-sharks)
+[![License: MIT](./previews/badges/license-mit.svg)](./LICENSE)
+[![Zero Dependencies](./previews/badges/pure-canvas.svg)](#quick-start)
+[![Wallpaper Engine](./previews/badges/wallpaper-engine.svg)](#use-in-wallpaper-engine)
 
 **An expanding collection of procedural 2D ASCII live wallpapers built with pure HTML5 Canvas — zero dependencies, truly non-repeating real-time motion, optical soft-blur patina, and native Wallpaper Engine support.**
 
