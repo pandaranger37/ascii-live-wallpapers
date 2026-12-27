@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  ASCII Deep Ocean — Wallpaper Engine Web Wallpaper (ascii-sharks Remix)
+  ---------------------------------------------------------------------------
+  Open-Source Attribution / 开源出处说明：
+  Inspired by and adapted from stackedlol/ascii-sharks
+  Original Repository: https://github.com/stackedlol/ascii-sharks
+  Original Copyright (c) 2026 drewdi — Licensed under the MIT License.
+  See bundled LICENSE file for full license terms.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Deep Ocean · 代码深海 (ascii-sharks Remix)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040607;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ocean"></canvas>
+  <script src="./ocean-engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var canvas = document.getElementById("ocean");
+      var engine = new AsciiOceanEngine(canvas, {
+        theme: "teal",
+        speedScale: 1.0,
+        fishCount: 220,
+        showRibbon: true,
+        ribbonCount: 135,
+        fishSpacing: 1.15,
+        fishSpread: 0.60,
+        creatureSpacing: 1.15,
+        clearCentre: true,
+        pointer: true,
+        showAbyssal: true,
+        abyssalOpacity: 0.22,
+        copyBlur: true,
+        blurLevel: 0.55,
+        showGlow: true,
+        showGrid: false,
+        brightness: 1.0,
+        dpr: Math.min(1.5, window.devicePixelRatio || 1)
+      });
+
+      function applyProps(p) {
+        if (!p) return;
+        if (p.theme && p.theme.value) {
+          engine.setTheme(p.theme.value);
+          document.body.style.background = p.theme.value === "pureblack" ? "#000000" : "#040607";
+        }
+        if (p.speedpct && typeof p.speedpct.value === "number") {
+          engine.setSpeedScale(p.speedpct.value / 100);
+        }
+        if (p.copyblur && typeof p.copyblur.value === "boolean") {
+          engine.setCopyBlur(p.copyblur.value);
+        }
+        if (p.blurlevel && typeof p.blurlevel.value === "number") {
+          engine.setBlurLevel(p.blurlevel.value / 100);
+        }
+        if (p.fishcount && typeof p.fishcount.value === "number") {
+          engine.setFishCount(Math.round(p.fishcount.value));
+        }
+        if (p.showribbon && typeof p.showribbon.value === "boolean") {
+          engine.setShowRibbon(p.showribbon.value);
+        }
+        if (p.ribboncount && typeof p.ribboncount.value === "number") {
+          engine.setRibbonCount(Math.round(p.ribboncount.value));
+        }
+        if (p.fishspacing && typeof p.fishspacing.value === "number") {
+          engine.setFishSpacing(p.fishspacing.value / 100);
+        }
+        if (p.fishspread && typeof p.fishspread.value === "number") {
+          engine.setFishSpread(p.fishspread.value / 100);
+        }
+        if (p.creaturespacing && typeof p.creaturespacing.value === "number") {
+          engine.setCreatureSpacing(p.creaturespacing.value / 100);
+        }
+        if (p.pointerinteract && typeof p.pointerinteract.value === "boolean") {
+          engine.setPointerEnabled(p.pointerinteract.value);
+        }
+        if (p.clearcentre && typeof p.clearcentre.value === "boolean") {
+          engine.setClearCentre(p.clearcentre.value);
+        }
+        if (p.showabyssal && typeof p.showabyssal.value === "boolean") {
+          engine.setShowAbyssal(p.showabyssal.value);
+        }
+        if (p.abyssalopacity && typeof p.abyssalopacity.value === "number") {
+          engine.setAbyssalOpacity(p.abyssalopacity.value / 100);
+        }
+        if (p.showhumpback && typeof p.showhumpback.value === "boolean") {
+          engine.setCreatureVisible("humpback", p.showhumpback.value);
+        }
+        if (p.showturtle && typeof p.showturtle.value === "boolean") {
+          engine.setCreatureVisible("turtle", p.showturtle.value);
+        }
+        if (p.showsharks && typeof p.showsharks.value === "boolean") {
+          var on = p.showsharks.value;
+          engine.setCreatureVisible("thresher", on);
+          engine.setCreatureVisible("hammerhead", on);
+          engine.setCreatureVisible("tiger", on);
+        }
+        if (p.showmanta && typeof p.showmanta.value === "boolean") {
+          var on2 = p.showmanta.value;
+          engine.setCreatureVisible("manta", on2);
+          engine.setCreatureVisible("smallfish", on2);
+        }
+        if (p.showglow && typeof p.showglow.value === "boolean") {
+          engine.setShowGlow(p.showglow.value);
+        }
+        if (p.showgrid && typeof p.showgrid.value === "boolean") {
+          engine.setShowGrid(p.showgrid.value);
+        }
+        if (p.brightness && typeof p.brightness.value === "number") {
+          engine.setBrightness(p.brightness.value / 100);
+        }
+      }
+
+      window.wallpaperPropertyListener = {
+        applyUserProperties: function (properties) {
+          applyProps(properties);
+        },
+        applyGeneralProperties: function (properties) {
+          if (properties && typeof properties.fps === "number" && properties.fps > 0) {
+            engine.setTargetFps(properties.fps);
+          }
+        },
+        setPaused: function (isPaused) {
+          engine.setPaused(Boolean(isPaused));
+        }
+      };
+
+      window.__oceanEngine = engine;
+      window.__applyOceanProps = applyProps;
+    })();
+  </script>
+</body>
+</html>

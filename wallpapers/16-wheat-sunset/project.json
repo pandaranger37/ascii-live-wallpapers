@@ -1,0 +1,191 @@
+{
+  "title": "ASCII Golden Wheat Waves · 昼夜麦浪",
+  "description": "Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License by drewdi). Part of ASCII Nature Wallpapers Vol. 1 (pure HTML5 Canvas 2D, zero dependencies, 99 procedural seeds).\n\n灵感源于并致敬 GitHub 开源项目 stackedlol/ascii-sharks（MIT License，原作者 drewdi）。收录于「自然代码动态壁纸 Vol. 1」（纯 Canvas 2D 零依赖，99 号随机种子与多配色实时可调）。\n\nOriginal high-myopia chunky 2D ASCII golden wheat landscape with a serene 180-second centered vertical day-night cycle and dreamy feathered horizons. Hundreds of articulated 3D wheat clumps rooted across 11 rolling hill layers sway cohesively in traveling wind waves, while a full circular live-code Sun, Moon, and quiet night stars alternate cleanly along the center horizon. Random-seed Easter egg: rustic ASCII field scarecrow with 1–3 perched crows appears across ~1/3 of the 99 seeds at varied near/mid/far depths. Zero humans, zero insects, zero external dependencies.\n\n原创高度近视大代码块 2D ASCII 昼夜麦浪壁纸（零外部依赖、零写实人物、零昆虫、99 号确定性随机种子）。11 层真透视起伏麦海与柔化暮雾地平线随非规律海浪风与鼠标拂过倾伏回弹；正圆活码太阳、正圆活码明月与稀疏夜星在画面正中央 180 秒从容轮换；随机种子内置「田间稻草人与停驻乌鸦」彩蛋，在约三分之一随机种子中随机现身于远、中、近不同景深位置，乌鸦偶会展翅盘旋后自然落回草帽与木臂。\n\n原創高度近視大程式碼塊 2D ASCII 晝夜麥浪桌布（99 號確定性隨機種子、柔化暮霧地平線）。隨機種子內建「田間稻草人與停駐烏鴉」彩蛋，於遠、中、近不同景深隨機現身，烏鴉偶爾展翅盤旋後輕盈落回。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": [
+    "Nature",
+    "Landscape",
+    "Relaxing",
+    "Abstract"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "creditnotice": {
+        "order": 0,
+        "text": "ui_creditnotice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "golden_harvest",
+        "options": [
+          {
+            "value": "golden_harvest",
+            "label": "ui_theme_golden_harvest"
+          },
+          {
+            "value": "rose_dusk",
+            "label": "ui_theme_rose_dusk"
+          },
+          {
+            "value": "ink_mono",
+            "label": "ui_theme_ink_mono"
+          }
+        ]
+      },
+      "layoutseed": {
+        "order": 2,
+        "text": "ui_layoutseed",
+        "type": "slider",
+        "value": 54,
+        "min": 1,
+        "max": 99,
+        "editable": true
+      },
+      "speedpct": {
+        "order": 3,
+        "text": "ui_speedpct",
+        "type": "slider",
+        "value": 68,
+        "min": 20,
+        "max": 250,
+        "editable": true
+      },
+      "windstrength": {
+        "order": 4,
+        "text": "ui_windstrength",
+        "type": "slider",
+        "value": 100,
+        "min": 20,
+        "max": 190,
+        "editable": true
+      },
+      "birdcount": {
+        "order": 5,
+        "text": "ui_birdcount",
+        "type": "slider",
+        "value": 7,
+        "min": 0,
+        "max": 14,
+        "editable": true
+      },
+      "pointerinteract": {
+        "order": 6,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "copyblur": {
+        "order": 7,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 8,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 100,
+        "min": 10,
+        "max": 160,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "blockscale": {
+        "order": 9,
+        "text": "ui_blockscale",
+        "type": "slider",
+        "value": 78,
+        "min": 50,
+        "max": 150,
+        "editable": true
+      },
+      "accentrate": {
+        "order": 10,
+        "text": "ui_accentrate",
+        "type": "slider",
+        "value": 72,
+        "min": 0,
+        "max": 250,
+        "editable": true
+      },
+      "brightness": {
+        "order": 11,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 12,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.30 0.16 0.06"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_theme_golden_harvest": "Golden Harvest",
+        "ui_theme_rose_dusk": "Rose Dusk",
+        "ui_theme_ink_mono": "Monochrome Ink",
+        "ui_theme": "Color Palette",
+        "ui_layoutseed": "Layout Random Seed (1–99)",
+        "ui_speedpct": "Day-Night & Wave Speed (%)",
+        "ui_windstrength": "Wheat Wind Wave (%)",
+        "ui_birdcount": "Flock Bird Count",
+        "ui_pointerinteract": "Mouse Wheat Wave",
+        "ui_copyblur": "Myopia Optical Soft Blur",
+        "ui_blurlevel": "Myopia Blur Strength (%)",
+        "ui_blockscale": "Code Block Size (%)",
+        "ui_accentrate": "Contrasting Accent Spark (%)",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color",
+        "ui_creditnotice": "Inspired by stackedlol/ascii-sharks (MIT License by drewdi)"
+      },
+      "zh-chs": {
+        "ui_theme_golden_harvest": "鎏金秋麦",
+        "ui_theme_rose_dusk": "绯红晚霞",
+        "ui_theme_ink_mono": "玄墨黑白",
+        "ui_theme": "配色预设",
+        "ui_layoutseed": "画面排列随机种子（1–99）",
+        "ui_speedpct": "昼夜与动画速度（%）",
+        "ui_windstrength": "麦浪风力强度（%）",
+        "ui_birdcount": "归鸟数量",
+        "ui_pointerinteract": "鼠标拂过掀起麦浪",
+        "ui_copyblur": "高度近视柔焦滤镜",
+        "ui_blurlevel": "近视模糊强度（%）",
+        "ui_blockscale": "代码块颗粒大小（%）",
+        "ui_accentrate": "异色跳动比例（%）",
+        "ui_brightness": "整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色",
+        "ui_creditnotice": "灵感致敬开源项目 stackedlol/ascii-sharks（MIT 协议，原作者 drewdi）"
+      },
+      "zh-cht": {
+        "ui_theme_golden_harvest": "鎏金秋麥",
+        "ui_theme_rose_dusk": "緋紅晚霞",
+        "ui_theme_ink_mono": "玄墨黑白",
+        "ui_theme": "配色預設",
+        "ui_layoutseed": "畫面排列隨機種子（1–99）",
+        "ui_speedpct": "晝夜與動畫速度（%）",
+        "ui_windstrength": "麥浪風力強度（%）",
+        "ui_birdcount": "歸鳥數量",
+        "ui_pointerinteract": "滑鼠拂過掀起麥浪",
+        "ui_copyblur": "高度近視柔焦濾鏡",
+        "ui_blurlevel": "近視模糊強度（%）",
+        "ui_blockscale": "程式碼塊顆粒大小（%）",
+        "ui_accentrate": "異色跳動比例（%）",
+        "ui_brightness": "整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色",
+        "ui_creditnotice": "靈感致敬開源專案 stackedlol/ascii-sharks（MIT 協議，原作者 drewdi）"
+      }
+    }
+  }
+}

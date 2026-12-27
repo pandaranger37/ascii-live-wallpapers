@@ -1,0 +1,268 @@
+{
+  "title": "ASCII Deep Ocean · 代码深海 (ascii-sharks Remix)",
+  "description": "[Credit / 原作致谢] Based on the open-source project stackedlol/ascii-sharks by stackedlol (drewdi, MIT License: https://github.com/stackedlol/ascii-sharks). This is a modified Wallpaper Engine adaptation with custom palettes, additional marine species, smooth open-ocean cruising, copy-blur aging, and 22 real-time controls — NOT an original creation.\n\n【非原创声明 / 致谢原作者】本壁纸基于 GitHub 开源项目 stackedlol/ascii-sharks（作者 stackedlol / drewdi，MIT 协议：https://github.com/stackedlol/ascii-sharks）进行配色微调、海洋生态扩展及 Wallpaper Engine 实时调参适配，并非原创作品，完整保留原项目 MIT 许可协议，感谢原作者开源分享！",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": ["Abstract", "Technology", "Relaxing", "Sci-Fi"],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "credits_notice": {
+        "order": 0,
+        "text": "ui_credits_notice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "teal",
+        "options": [
+          { "value": "teal", "label": "ui_theme_teal" },
+          { "value": "pureblack", "label": "ui_theme_pureblack" }
+        ]
+      },
+      "speedpct": {
+        "order": 2,
+        "text": "ui_speedpct",
+        "type": "slider",
+        "value": 100,
+        "min": 30,
+        "max": 200,
+        "editable": true
+      },
+      "copyblur": {
+        "order": 3,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 4,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 55,
+        "min": 20,
+        "max": 100,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "fishcount": {
+        "order": 5,
+        "text": "ui_fishcount",
+        "type": "slider",
+        "value": 220,
+        "min": 0,
+        "max": 450,
+        "editable": true
+      },
+      "showribbon": {
+        "order": 6,
+        "text": "ui_showribbon",
+        "type": "bool",
+        "value": true
+      },
+      "ribboncount": {
+        "order": 7,
+        "text": "ui_ribboncount",
+        "type": "slider",
+        "value": 135,
+        "min": 30,
+        "max": 260,
+        "editable": true,
+        "condition": "showribbon.value == true"
+      },
+      "fishspacing": {
+        "order": 8,
+        "text": "ui_fishspacing",
+        "type": "slider",
+        "value": 115,
+        "min": 60,
+        "max": 200,
+        "editable": true
+      },
+      "fishspread": {
+        "order": 9,
+        "text": "ui_fishspread",
+        "type": "slider",
+        "value": 60,
+        "min": 0,
+        "max": 100,
+        "editable": true
+      },
+      "creaturespacing": {
+        "order": 10,
+        "text": "ui_creaturespacing",
+        "type": "slider",
+        "value": 115,
+        "min": 60,
+        "max": 180,
+        "editable": true
+      },
+      "pointerinteract": {
+        "order": 11,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "clearcentre": {
+        "order": 12,
+        "text": "ui_clearcentre",
+        "type": "bool",
+        "value": true
+      },
+      "showabyssal": {
+        "order": 13,
+        "text": "ui_showabyssal",
+        "type": "bool",
+        "value": true
+      },
+      "abyssalopacity": {
+        "order": 14,
+        "text": "ui_abyssalopacity",
+        "type": "slider",
+        "value": 22,
+        "min": 8,
+        "max": 45,
+        "editable": true,
+        "condition": "showabyssal.value == true"
+      },
+      "showhumpback": {
+        "order": 15,
+        "text": "ui_showhumpback",
+        "type": "bool",
+        "value": true
+      },
+      "showturtle": {
+        "order": 16,
+        "text": "ui_showturtle",
+        "type": "bool",
+        "value": true
+      },
+      "showsharks": {
+        "order": 17,
+        "text": "ui_showsharks",
+        "type": "bool",
+        "value": true
+      },
+      "showmanta": {
+        "order": 18,
+        "text": "ui_showmanta",
+        "type": "bool",
+        "value": true
+      },
+      "showglow": {
+        "order": 19,
+        "text": "ui_showglow",
+        "type": "bool",
+        "value": true
+      },
+      "showgrid": {
+        "order": 20,
+        "text": "ui_showgrid",
+        "type": "bool",
+        "value": false
+      },
+      "brightness": {
+        "order": 21,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 50,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 22,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.027 0.035 0.043"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_credits_notice": "Open-Source Remix Notice: Adapted from github.com/stackedlol/ascii-sharks (MIT License, Copyright (c) 2026 drewdi). Not an original creation — full credit to the original author.",
+        "ui_theme": "Color Palette",
+        "ui_theme_teal": "Deep Teal & Gold (Remix)",
+        "ui_theme_pureblack": "Original Pure Black & Silver",
+        "ui_speedpct": "Swim Speed (%)",
+        "ui_copyblur": "Soft Vintage Copy-Blur",
+        "ui_blurlevel": "Copy-Blur Strength (20 Subtle · 55 Balanced · 100 Heavy)",
+        "ui_fishcount": "Small Fish School Count",
+        "ui_showribbon": "Giant Ribbon Fish Stream",
+        "ui_ribboncount": "Ribbon Stream Size (Fish)",
+        "ui_fishspacing": "Fish Spacing Scale (%)",
+        "ui_fishspread": "Fish Spacing Variation (0 Neat · 60 Natural · 100 Loose)",
+        "ui_creaturespacing": "Large Creature Sparsity (% · Higher = Calmer)",
+        "ui_pointerinteract": "Mouse Cursor Fish Scattering",
+        "ui_clearcentre": "Keep Center Area Clear",
+        "ui_showabyssal": "Abyssal Blue Whale (Deep Layer)",
+        "ui_abyssalopacity": "Abyssal Whale Opacity (%)",
+        "ui_showhumpback": "Humpback Whale",
+        "ui_showturtle": "Deep-Sea Green Turtle",
+        "ui_showsharks": "Three Sharks (Hammerhead / Thresher / Tiger)",
+        "ui_showmanta": "Manta Ray & Small Fish",
+        "ui_showglow": "Ambient Bioluminescent Glow",
+        "ui_showgrid": "Subtle ASCII Grid",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color"
+      },
+      "zh-chs": {
+        "ui_credits_notice": "开源改编说明：本壁纸基于 GitHub 开源项目 stackedlol/ascii-sharks（MIT 协议，Copyright (c) 2026 drewdi）进行配色调整与功能扩展，并非原创作品，版权与原始创意归原作者所有。",
+        "ui_theme": "配色预设",
+        "ui_theme_teal": "深海青金（微调版）",
+        "ui_theme_pureblack": "原版纯黑 · 银灰暗码",
+        "ui_speedpct": "整体游速（%）",
+        "ui_copyblur": "拷贝模糊做旧质感",
+        "ui_blurlevel": "拷贝模糊强度（20微柔 · 55适中 · 100很模糊）",
+        "ui_fishcount": "普通小鱼群数量",
+        "ui_showribbon": "巨型长串代码鱼群（超长流线大群）",
+        "ui_ribboncount": "长串鱼群规模（条数）",
+        "ui_fishspacing": "小鱼间距倍率（%）",
+        "ui_fishspread": "小鱼间距自由偏差（0整齐 · 60自然 · 100散漫）",
+        "ui_creaturespacing": "大鱼出现疏密（%：越高越清静留白）",
+        "ui_pointerinteract": "鼠标划过惊散鱼群",
+        "ui_clearcentre": "中心留白（避开屏幕正中）",
+        "ui_showabyssal": "深渊巨鲸（最底层远景）",
+        "ui_abyssalopacity": "深渊巨鲸透明度（%）",
+        "ui_showhumpback": "巨型座头鲸",
+        "ui_showturtle": "深海绿海龟",
+        "ui_showsharks": "三大鲨鱼（双髻 / 鞭尾 / 虎纹）",
+        "ui_showmanta": "宽翼蝠鲼与灵巧小鱼",
+        "ui_showglow": "生物随游呼吸水光",
+        "ui_showgrid": "极细深海代码网格",
+        "ui_brightness": "画面整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色"
+      },
+      "zh-cht": {
+        "ui_credits_notice": "開源改編說明：本桌布基於 GitHub 開源專案 stackedlol/ascii-sharks（MIT 授權，Copyright (c) 2026 drewdi）進行配色調整與功能擴充，並非原創作品，版權與原始創意歸原作者所有。",
+        "ui_theme": "配色預設",
+        "ui_theme_teal": "深海青金（微調版）",
+        "ui_theme_pureblack": "原版純黑 · 銀灰暗碼",
+        "ui_speedpct": "整體游速（%）",
+        "ui_copyblur": "拷貝模糊做舊質感",
+        "ui_blurlevel": "拷貝模糊強度（20微柔 · 55適中 · 100很模糊）",
+        "ui_fishcount": "普通小魚群數量",
+        "ui_showribbon": "巨型長串代碼魚群（超長流線大群）",
+        "ui_ribboncount": "長串魚群規模（條數）",
+        "ui_fishspacing": "小魚間距倍率（%）",
+        "ui_fishspread": "小魚間距自由偏差（0整齊 · 60自然 · 100散漫）",
+        "ui_creaturespacing": "大魚出現疏密（%：越高越清靜留白）",
+        "ui_pointerinteract": "滑鼠劃過驚散魚群",
+        "ui_clearcentre": "中心留白（避開螢幕正中）",
+        "ui_showabyssal": "深淵巨鯨（最底層遠景）",
+        "ui_abyssalopacity": "深淵巨鯨透明度（%）",
+        "ui_showhumpback": "巨型座頭鯨",
+        "ui_showturtle": "深海綠海龜",
+        "ui_showsharks": "三大鯊魚（雙髻 / 鞭尾 / 虎紋）",
+        "ui_showmanta": "寬翼蝠鲼與靈巧小魚",
+        "ui_showglow": "生物隨游呼吸水光",
+        "ui_showgrid": "極細深海代碼網格",
+        "ui_brightness": "畫面整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色"
+      }
+    }
+  }
+}

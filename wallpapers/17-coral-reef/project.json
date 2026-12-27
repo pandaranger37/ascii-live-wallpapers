@@ -1,0 +1,191 @@
+{
+  "title": "ASCII Coral Sea · 珊瑚海",
+  "description": "Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License by drewdi). Part of ASCII Nature Wallpapers Vol. 1 (pure HTML5 Canvas 2D, zero dependencies, 99 procedural seeds).\n\n灵感源于并致敬 GitHub 开源项目 stackedlol/ascii-sharks（MIT License，原作者 drewdi）。收录于「自然代码动态壁纸 Vol. 1」（纯 Canvas 2D 零依赖，99 号随机种子与多配色实时可调）。\n\nOriginal eye-level 5-layer volumetric 2D ASCII underwater coral reef aquascape (zero humans, zero insects/worms/snails, zero external deps). Features a sculpted 5-layer deep-perspective coral reef rockscape with rock-anchored front-back coral interleaving across 13 distinct biological species and 99 deterministic seeds — richly weighted toward bold broad/flat architectural corals (terraced Montipora plates, foliose lettuce petals, massive honeycomb boulders, radial mushroom discs, cantilevered cliff ear-shelves, tiered tables & brain domes) balanced with staghorns, tube sponges, ruffled chalices, rock-hugging zoanthids, torch anemones & cliff sea fans — plus far-water schooling reef fish, cruising tropical reef fish, shy clownfish, a distant gliding sea turtle, a rare 10%-chance distant deep-sea miniature submarine easter egg, refined UV Actinic localized tip/rim/mouth fluorescence, and an inverted B&W/gray heterochrome slider (0% pure color -> 250% crisp B&W/gray live ASCII code).\n\n原创平视 5 层立体岩床景深 2D ASCII 百态珊瑚礁水景壁纸（零外部依赖、零人类、零虫类）。以远至近 5 层雕塑立体珊瑚礁岩替代平沙海底，99 号随机种子组合 13 大形态迥异的珊瑚物种——大幅丰厚多层灵芝扁盘、阔叶莴苣花瓣、巨型星孔蜂窝块、放射纹蘑菇盘、峭壁悬棚耳盘、层叠桌盘与迷宫脑等大块扁平雕塑珊瑚，与鹿角、管海绵、波浪杯、荧光纽扣、火炬海葵、峭壁海扇刚柔并济、严密扎根岩面并前后穿插遮挡；深海远景隐现暗礁轮廓、远游小鱼群、滑翔小海龟以及 10% 概率触发的极远深海小潜水艇惊喜彩蛋；中近景穿梭蝶鱼、蓝吊、神仙鱼与海葵小丑鱼；内置「紫外荧光」黑光灯采用暗体+局部尖端/口缘/眼盘荧光；独创反向黑白灰异色滑块（0% 纯彩，调高反向融入黑白灰活码）。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": [
+    "Nature",
+    "Animal",
+    "Relaxing",
+    "Interactive"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "creditnotice": {
+        "order": 0,
+        "text": "ui_creditnotice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "sunlit_canyon",
+        "options": [
+          {
+            "value": "sunlit_canyon",
+            "label": "ui_theme_sunlit_canyon"
+          },
+          {
+            "value": "uv_actinic",
+            "label": "ui_theme_uv_actinic"
+          },
+          {
+            "value": "twilight_bio",
+            "label": "ui_theme_twilight_bio"
+          }
+        ]
+      },
+      "layoutseed": {
+        "order": 2,
+        "text": "ui_layoutseed",
+        "type": "slider",
+        "value": 50,
+        "min": 1,
+        "max": 99,
+        "editable": true
+      },
+      "speedpct": {
+        "order": 3,
+        "text": "ui_speedpct",
+        "type": "slider",
+        "value": 117,
+        "min": 20,
+        "max": 250,
+        "editable": true
+      },
+      "accentrate": {
+        "order": 4,
+        "text": "ui_accentrate",
+        "type": "slider",
+        "value": 81,
+        "min": 0,
+        "max": 250,
+        "editable": true
+      },
+      "currentstrength": {
+        "order": 5,
+        "text": "ui_currentstrength",
+        "type": "slider",
+        "value": 100,
+        "min": 25,
+        "max": 190,
+        "editable": true
+      },
+      "bubblecount": {
+        "order": 6,
+        "text": "ui_bubblecount",
+        "type": "slider",
+        "value": 32,
+        "min": 0,
+        "max": 80,
+        "editable": true
+      },
+      "pointerinteract": {
+        "order": 7,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "copyblur": {
+        "order": 8,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 9,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 100,
+        "min": 10,
+        "max": 160,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "blockscale": {
+        "order": 10,
+        "text": "ui_blockscale",
+        "type": "slider",
+        "value": 87,
+        "min": 50,
+        "max": 150,
+        "editable": true
+      },
+      "brightness": {
+        "order": 11,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 12,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.05 0.18 0.36"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_theme_sunlit_canyon": "Sunlit Blue Canyon",
+        "ui_theme_uv_actinic": "UV Actinic Fluorescent Green",
+        "ui_theme_twilight_bio": "Twilight Bioluminescent Reef",
+        "ui_theme": "Lighting & Palette",
+        "ui_layoutseed": "Reef Species Seed (#1–#99)",
+        "ui_speedpct": "Animation Speed (%)",
+        "ui_accentrate": "Inverted B&W/Gray Accent (%)",
+        "ui_currentstrength": "Ocean Current (%)",
+        "ui_bubblecount": "Reef Bubbles",
+        "ui_pointerinteract": "Mouse Part Anemones / Shy Fish",
+        "ui_copyblur": "Myopia Optical Soft Blur",
+        "ui_blurlevel": "Myopia Blur Strength (%)",
+        "ui_blockscale": "Code Block Size (%)",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color",
+        "ui_creditnotice": "Inspired by stackedlol/ascii-sharks (MIT License by drewdi)"
+      },
+      "zh-chs": {
+        "ui_theme_sunlit_canyon": "蔚蓝礁谷",
+        "ui_theme_uv_actinic": "紫外荧光",
+        "ui_theme_twilight_bio": "幽夜微光",
+        "ui_theme": "灯光与配色",
+        "ui_layoutseed": "珊瑚品种组合种子 (#1–#99)",
+        "ui_speedpct": "动画速度（%）",
+        "ui_accentrate": "反向黑白灰异色比例（%）",
+        "ui_currentstrength": "海流摆动（%）",
+        "ui_bubblecount": "礁底气泡数",
+        "ui_pointerinteract": "鼠标拨开海葵惊动小丑鱼",
+        "ui_copyblur": "高度近视柔焦滤镜",
+        "ui_blurlevel": "近视模糊强度（%）",
+        "ui_blockscale": "代码块颗粒大小（%）",
+        "ui_brightness": "整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色",
+        "ui_creditnotice": "灵感致敬开源项目 stackedlol/ascii-sharks（MIT 协议，原作者 drewdi）"
+      },
+      "zh-cht": {
+        "ui_theme_sunlit_canyon": "蔚藍礁谷",
+        "ui_theme_uv_actinic": "紫外螢光",
+        "ui_theme_twilight_bio": "幽夜微光",
+        "ui_theme": "燈光與配色",
+        "ui_layoutseed": "珊瑚品種組合種子 (#1–#99)",
+        "ui_speedpct": "動畫速度（%）",
+        "ui_accentrate": "反向黑白灰異色比例（%）",
+        "ui_currentstrength": "海流擺動（%）",
+        "ui_bubblecount": "礁底氣泡數",
+        "ui_pointerinteract": "滑鼠撥開海葵驚動小丑魚",
+        "ui_copyblur": "高度近視柔焦濾鏡",
+        "ui_blurlevel": "近視模糊強度（%）",
+        "ui_blockscale": "程式碼塊顆粒大小（%）",
+        "ui_brightness": "整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色",
+        "ui_creditnotice": "靈感致敬開源專案 stackedlol/ascii-sharks（MIT 協議，原作者 drewdi）"
+      }
+    }
+  }
+}

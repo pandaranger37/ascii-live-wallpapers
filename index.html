@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Live Wallpapers · Vol. 1 — Live Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0a0d12;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      line-height: 1.55;
+      padding: 36px 24px 64px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header { margin-bottom: 32px; border-bottom: 1px solid #21262d; padding-bottom: 22px; }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: 0.3px; }
+    .sub { color: #8b949e; margin-top: 8px; font-size: 14.5px; max-width: 780px; }
+    .sub a { color: #58a6ff; text-decoration: none; }
+    .sub a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: #12171f;
+      border: 1px solid #262c36;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #58a6ff; }
+    .thumb { aspect-ratio: 16 / 9; background: #05070b; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .meta { padding: 14px 16px 16px; }
+    .meta h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .meta p { font-size: 13px; color: #8b949e; }
+    .tag { display: inline-block; margin-top: 9px; font-size: 11.5px; color: #58a6ff; background: rgba(56,139,253,0.12); padding: 2px 8px; border-radius: 99px; }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #21262d; color: #8b949e; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer a { color: #58a6ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ASCII Live Wallpapers · Vol. 1</h1>
+      <p class="sub">
+        8 procedural 2D ASCII live wallpapers in pure HTML5 Canvas — zero dependencies, non-repeating real-time motion, optical soft-blur patina, Wallpaper Engine ready.
+        Built upon &amp; inspired by <a href="https://github.com/stackedlol/ascii-sharks" target="_blank" rel="noopener">stackedlol/ascii-sharks</a> (MIT License).
+        Click any card to launch full-screen live preview.
+      </p>
+    </header>
+    <section class="grid">
+      <a class="card" href="./wallpapers/00-deep-ocean-sharks/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/00-deep-ocean-sharks.gif" alt="ASCII Deep Ocean" loading="lazy" /></div>
+        <div class="meta"><h2>1. 代码深海 · ASCII Deep Ocean</h2><p>Direct remix of stackedlol/ascii-sharks — 8 marine species, ribbon fish stream, 22 controls.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+      <a class="card" href="./wallpapers/18-cloud-eagles/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/18-cloud-eagles.gif" alt="ASCII Cloud Peaks" loading="lazy" /></div>
+        <div class="meta"><h2>2. 云海群峰 · ASCII Cloud Peaks</h2><p>4-tier ink peaks, drifting wind-modulated cloud valleys, roaming birds &amp; cursor breeze.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+      <a class="card" href="./wallpapers/13-cherry-rain/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/13-cherry-rain.gif" alt="ASCII Sakura Boulevard" loading="lazy" /></div>
+        <div class="meta"><h2>3. 樱花大道 · ASCII Sakura Boulevard</h2><p>Deep-perspective blossom avenue, 3-depth falling petals, passing headlights &amp; streetlamps.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+      <a class="card" href="./wallpapers/16-wheat-sunset/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/16-wheat-sunset.gif" alt="ASCII Golden Wheat Waves" loading="lazy" /></div>
+        <div class="meta"><h2>4. 昼夜麦浪 · ASCII Golden Wheat Waves</h2><p>11-layer wheat waves, 180s sun/moon/stars cycle &amp; random scarecrow + crows Easter egg.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+      <a class="card" href="./wallpapers/17-coral-reef/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/17-coral-reef.gif" alt="ASCII Coral Sea" loading="lazy" /></div>
+        <div class="meta"><h2>5. 珊瑚海 · ASCII Coral Sea</h2><p>13 rock-hugging coral species, UV fluorescence, reverse B&amp;W accent &amp; 10% submarine egg.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+      <a class="card" href="./wallpapers/11-whale-deep/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/11-whale-deep.gif" alt="ASCII Abyssal Blue Whale" loading="lazy" /></div>
+        <div class="meta"><h2>6. 深海蓝鲸 · ASCII Abyssal Blue Whale</h2><p>14-segment flexible blue whales, 3 baitfish schools, 10 light shafts &amp; abyssal silhouette.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+      <a class="card" href="./wallpapers/12-crane-mist-lake/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/12-crane-mist-lake.gif" alt="ASCII Misty Wild Cranes" loading="lazy" /></div>
+        <div class="meta"><h2>7. 云烟野鹤 · ASCII Misty Wild Cranes</h2><p>3-tier misty lake with non-repeating crane wading, water-runoff takeoffs &amp; gliding landings.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+      <a class="card" href="./wallpapers/21-lotus-rain/index.html" target="_blank" rel="noopener">
+        <div class="thumb"><img src="./previews/21-lotus-rain.gif" alt="ASCII Misty Lotus Pond" loading="lazy" /></div>
+        <div class="meta"><h2>8. 烟雨荷塘 · ASCII Misty Lotus Pond</h2><p>Layered lotus clusters, horizontal water-sliced reflections &amp; interactive rain ripples.</p><span class="tag">Launch Live ↗</span></div>
+      </a>
+    </section>
+    <footer>
+      <div>MIT License · Inspired by <a href="https://github.com/stackedlol/ascii-sharks" target="_blank" rel="noopener">stackedlol/ascii-sharks</a></div>
+      <div><a href="https://github.com/pandaranger37/ascii-live-wallpapers" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+    </footer>
+  </div>
+</body>
+</html>

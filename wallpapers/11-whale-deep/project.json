@@ -1,0 +1,188 @@
+{
+  "title": "ASCII Abyssal Blue Whale · 深海蓝鲸",
+  "description": "Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License by drewdi). Part of ASCII Nature Wallpapers Vol. 1 (pure HTML5 Canvas 2D, zero dependencies, 99 procedural seeds).\n\n灵感源于并致敬 GitHub 开源项目 stackedlol/ascii-sharks（MIT License，原作者 drewdi）。收录于「自然代码动态壁纸 Vol. 1」（纯 Canvas 2D 零依赖，99 号随机种子与多配色实时可调）。\n\nOriginal 100% procedural 2D ASCII pelagic ocean wallpaper built to fine living-code fidelity. Flexible 14-node blue whale mother and calf glide through dynamic wave-driven underwater sunbeams and shimmering caustics, accompanied by tiny silver fish schools, while a colossal half-screen abyssal leviathan shadow drifts silently across the deep, eclipsing the dancing rays. Zero humans, zero external dependencies.\n\n原创纯代码 2D ASCII 深海蓝鲸与深渊巨影壁纸（零外部依赖、零人类元素、真随机永不循环）。对标深海原版细腻活码颗粒与丰富小字符阴影层次：14 节柔性脊柱蓝鲸母子配小银鱼群穿梭于随海浪演化分裂的动态深海光束与实时背脊水光之中，更有一头纵跨半个屏幕的深渊巨鲸黑影缓缓巡游遮天蔽日。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": [
+    "Nature",
+    "Animal",
+    "Relaxing",
+    "Abstract"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "creditnotice": {
+        "order": 0,
+        "text": "ui_creditnotice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "abyss_blue",
+        "options": [
+          {
+            "value": "abyss_blue",
+            "label": "ui_theme_abyss_blue"
+          },
+          {
+            "value": "emerald_trench",
+            "label": "ui_theme_emerald_trench"
+          },
+          {
+            "value": "twilight_indigo",
+            "label": "ui_theme_twilight_indigo"
+          }
+        ]
+      },
+      "layoutseed": {
+        "order": 2,
+        "text": "ui_layoutseed",
+        "type": "slider",
+        "value": 74,
+        "min": 1,
+        "max": 99,
+        "editable": true
+      },
+      "speedpct": {
+        "order": 3,
+        "text": "ui_speedpct",
+        "type": "slider",
+        "value": 100,
+        "min": 40,
+        "max": 180,
+        "editable": true
+      },
+      "bubblecount": {
+        "order": 4,
+        "text": "ui_bubblecount",
+        "type": "slider",
+        "value": 68,
+        "min": 10,
+        "max": 150,
+        "editable": true
+      },
+      "showrays": {
+        "order": 5,
+        "text": "ui_showrays",
+        "type": "bool",
+        "value": true
+      },
+      "pointerinteract": {
+        "order": 6,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "copyblur": {
+        "order": 7,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 8,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 100,
+        "min": 10,
+        "max": 160,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "blockscale": {
+        "order": 9,
+        "text": "ui_blockscale",
+        "type": "slider",
+        "value": 100,
+        "min": 50,
+        "max": 150,
+        "editable": true
+      },
+      "accentrate": {
+        "order": 10,
+        "text": "ui_accentrate",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 250,
+        "editable": true
+      },
+      "brightness": {
+        "order": 11,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 12,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.04 0.14 0.24"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_theme_abyss_blue": "Abyss Blue",
+        "ui_theme_emerald_trench": "Emerald Trench",
+        "ui_theme_twilight_indigo": "Twilight Indigo",
+        "ui_theme": "Color Palette",
+        "ui_layoutseed": "Ocean Random Seed (#1–#99)",
+        "ui_speedpct": "Swimming Speed (%)",
+        "ui_bubblecount": "Bubble Stream Density",
+        "ui_showrays": "Dynamic Ocean Sunbeams & Caustics",
+        "ui_pointerinteract": "Mouse Current & Fish Scatter",
+        "ui_copyblur": "Myopia Optical Soft Blur",
+        "ui_blurlevel": "Myopia Blur Strength (%)",
+        "ui_blockscale": "Code Block Size (%)",
+        "ui_accentrate": "Contrasting Accent Spark (%)",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color",
+        "ui_creditnotice": "Inspired by stackedlol/ascii-sharks (MIT License by drewdi)"
+      },
+      "zh-chs": {
+        "ui_theme_abyss_blue": "深渊湛蓝",
+        "ui_theme_emerald_trench": "翡翠海沟",
+        "ui_theme_twilight_indigo": "暮靛深海",
+        "ui_theme": "配色预设",
+        "ui_layoutseed": "深海随机种子（#1–#99）",
+        "ui_speedpct": "游动速度（%）",
+        "ui_bubblecount": "气泡流密度",
+        "ui_showrays": "动态深海光束与水波焦散",
+        "ui_pointerinteract": "鼠标扰流与惊散鱼群",
+        "ui_copyblur": "高度近视柔焦滤镜",
+        "ui_blurlevel": "近视模糊强度（%）",
+        "ui_blockscale": "代码块颗粒大小（%）",
+        "ui_accentrate": "异色跳动比例（%）",
+        "ui_brightness": "整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色",
+        "ui_creditnotice": "灵感致敬开源项目 stackedlol/ascii-sharks（MIT 协议，原作者 drewdi）"
+      },
+      "zh-cht": {
+        "ui_theme_abyss_blue": "深淵湛藍",
+        "ui_theme_emerald_trench": "翡翠海溝",
+        "ui_theme_twilight_indigo": "暮靛深海",
+        "ui_theme": "配色預設",
+        "ui_layoutseed": "深海隨機種子（#1–#99）",
+        "ui_speedpct": "游動速度（%）",
+        "ui_bubblecount": "氣泡流密度",
+        "ui_showrays": "動態深海光束與水波焦散",
+        "ui_pointerinteract": "滑鼠擾流與驚散魚群",
+        "ui_copyblur": "高度近視柔焦濾鏡",
+        "ui_blurlevel": "近視模糊強度（%）",
+        "ui_blockscale": "程式碼塊顆粒大小（%）",
+        "ui_accentrate": "異色跳動比例（%）",
+        "ui_brightness": "整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色",
+        "ui_creditnotice": "靈感致敬開源專案 stackedlol/ascii-sharks（MIT 協議，原作者 drewdi）"
+      }
+    }
+  }
+}

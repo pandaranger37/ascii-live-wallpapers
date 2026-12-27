@@ -1,0 +1,179 @@
+{
+  "title": "ASCII Misty Lotus Pond · 烟雨荷塘",
+  "description": "Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License by drewdi). Part of ASCII Nature Wallpapers Vol. 1 (pure HTML5 Canvas 2D, zero dependencies, 99 procedural seeds).\n\n灵感源于并致敬 GitHub 开源项目 stackedlol/ascii-sharks（MIT License，原作者 drewdi）。收录于「自然代码动态壁纸 Vol. 1」（纯 Canvas 2D 零依赖，99 号随机种子与多配色实时可调）。\n\nOriginal pure Canvas 2D ASCII meditative Chinese rain-on-lotus-pond wallpaper. Fine Jiangnan rain falls softly onto a dark misty pond streaked with vertical sky-light reflections, sparking elliptical concentric rain ripples around flat floating lily pads, tall slender stems lifting ruffled cup-shaped lotus leaves beaded with rolling water pearls, and luminous pink & ivory-white lotus blossoms with pointed buds. 99 deterministic seeds vary pond layout, garden rock & overhanging rain boughs. Zero humans, zero dependencies.\n\n原创纯代码 2D ASCII 江南烟雨荷塘动态壁纸（零人类、零外部依赖、真随机永不循环）。细雨斜织入青黛/玄墨/雾岚荷塘，激起满池透视椭圆同心雨纹；细长荷茎撑起波浪卷边立荷与滚动银珠，亭亭粉白重瓣莲花与含苞荷蕾微光绽放；99 号随机种子自由演化孤莲烟雨、石畔繁荷与墨塘浮莲三类意境构图。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": [
+    "Nature",
+    "Landscape",
+    "Relaxing",
+    "Abstract"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "creditnotice": {
+        "order": 0,
+        "text": "ui_creditnotice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "misty_jade",
+        "options": [
+          {
+            "value": "misty_jade",
+            "label": "ui_theme_misty_jade"
+          },
+          {
+            "value": "obsidian_lily",
+            "label": "ui_theme_obsidian_lily"
+          },
+          {
+            "value": "fog_blossom",
+            "label": "ui_theme_fog_blossom"
+          }
+        ]
+      },
+      "layoutseed": {
+        "order": 2,
+        "text": "ui_layoutseed",
+        "type": "slider",
+        "value": 26,
+        "min": 1,
+        "max": 99,
+        "editable": true
+      },
+      "speedscale": {
+        "order": 3,
+        "text": "ui_speedscale",
+        "type": "slider",
+        "value": 120,
+        "min": 20,
+        "max": 250,
+        "editable": true
+      },
+      "accentrate": {
+        "order": 4,
+        "text": "ui_accentrate",
+        "type": "slider",
+        "value": 124,
+        "min": 0,
+        "max": 250,
+        "editable": true
+      },
+      "rainintensity": {
+        "order": 5,
+        "text": "ui_rainintensity",
+        "type": "slider",
+        "value": 100,
+        "min": 25,
+        "max": 200,
+        "editable": true
+      },
+      "pointerinteract": {
+        "order": 6,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "copyblur": {
+        "order": 7,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 8,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 100,
+        "min": 10,
+        "max": 160,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "blockscale": {
+        "order": 9,
+        "text": "ui_blockscale",
+        "type": "slider",
+        "value": 100,
+        "min": 50,
+        "max": 150,
+        "editable": true
+      },
+      "brightness": {
+        "order": 10,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 11,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.08 0.16 0.12"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_theme": "Lotus Rain Atmosphere",
+        "ui_theme_misty_jade": "Misty Jade Lotus",
+        "ui_theme_obsidian_lily": "Obsidian White Lily",
+        "ui_theme_fog_blossom": "Jiangnan Fog Blossom",
+        "ui_layoutseed": "Lotus Pond Seed (#1–#99)",
+        "ui_speedscale": "Animation Speed (%)",
+        "ui_accentrate": "Contrast Accent Ratio (%)",
+        "ui_rainintensity": "Rain Intensity (%)",
+        "ui_pointerinteract": "Mouse Sway & Water Ripples",
+        "ui_copyblur": "Myopia Optical Soft Blur",
+        "ui_blurlevel": "Blur Strength (%)",
+        "ui_blockscale": "Code Block Size (%)",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color",
+        "ui_creditnotice": "Inspired by stackedlol/ascii-sharks (MIT License by drewdi)"
+      },
+      "zh-chs": {
+        "ui_theme": "烟雨荷塘配色",
+        "ui_theme_misty_jade": "青黛烟雨",
+        "ui_theme_obsidian_lily": "玄墨白莲",
+        "ui_theme_fog_blossom": "雾岚粉荷",
+        "ui_layoutseed": "荷塘构图随机种子（#1–#99）",
+        "ui_speedscale": "动态速度（%）",
+        "ui_accentrate": "异色跳码比例（%）",
+        "ui_rainintensity": "细雨疏密（%）",
+        "ui_pointerinteract": "鼠标轻拂摇荷与点水起涟漪",
+        "ui_copyblur": "高度近视柔焦滤镜",
+        "ui_blurlevel": "模糊强度（%）",
+        "ui_blockscale": "代码块颗粒大小（%）",
+        "ui_brightness": "整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色",
+        "ui_creditnotice": "灵感致敬开源项目 stackedlol/ascii-sharks（MIT 协议，原作者 drewdi）"
+      },
+      "zh-cht": {
+        "ui_theme": "煙雨荷塘配色",
+        "ui_theme_misty_jade": "青黛煙雨",
+        "ui_theme_obsidian_lily": "玄墨白蓮",
+        "ui_theme_fog_blossom": "霧嵐粉荷",
+        "ui_layoutseed": "荷塘構圖隨機種子（#1–#99）",
+        "ui_speedscale": "動態速度（%）",
+        "ui_accentrate": "異色跳碼比例（%）",
+        "ui_rainintensity": "細雨疏密（%）",
+        "ui_pointerinteract": "滑鼠輕拂搖荷與點水起漣漪",
+        "ui_copyblur": "高度近視柔焦濾鏡",
+        "ui_blurlevel": "模糊強度（%）",
+        "ui_blockscale": "程式碼塊顆粒大小（%）",
+        "ui_brightness": "整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色",
+        "ui_creditnotice": "靈感致敬開源專案 stackedlol/ascii-sharks（MIT 協議，原作者 drewdi）"
+      }
+    }
+  }
+}

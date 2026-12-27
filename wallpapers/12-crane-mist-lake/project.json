@@ -1,0 +1,183 @@
+{
+  "title": "ASCII Misty Wild Cranes · 云烟野鹤",
+  "description": "Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License by drewdi). Part of ASCII Nature Wallpapers Vol. 1 (pure HTML5 Canvas 2D, zero dependencies, 99 procedural seeds).\n\n灵感源于并致敬 GitHub 开源项目 stackedlol/ascii-sharks（MIT License，原作者 drewdi）。收录于「自然代码动态壁纸 Vol. 1」（纯 Canvas 2D 零依赖，99 号随机种子与多配色实时可调）。\n\nOriginal high-myopia chunky 2D ASCII oriental ink landscape. Distant misty mountain peaks, swaying lakeside reeds, wading red-crowned cranes stepping and drinking calmly in shallow water, and a soaring crane overhead. Zero humans, zero external dependencies.\n\n原创高度近视大代码块 2D ASCII 水墨芦苇仙鹤壁纸（零外部依赖、零人类元素、真随机永不循环）。平视东方烟雨远山与芦苇荡间，丹顶鹤在浅滩从容迈步俯首饮水，高空另有孤鹤振翅滑翔，鼠标轻拂芦苇荡漾。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": [
+    "Nature",
+    "Animal",
+    "Relaxing",
+    "Landscape"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "creditnotice": {
+        "order": 0,
+        "text": "ui_creditnotice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "ink_mist",
+        "options": [
+          {
+            "value": "ink_mist",
+            "label": "ui_theme_ink_mist"
+          },
+          {
+            "value": "jade_dawn",
+            "label": "ui_theme_jade_dawn"
+          },
+          {
+            "value": "amber_dusk",
+            "label": "ui_theme_amber_dusk"
+          },
+          {
+            "value": "xuan_paper",
+            "label": "ui_theme_xuan_paper"
+          }
+        ]
+      },
+      "layoutseed": {
+        "order": 2,
+        "text": "ui_layoutseed",
+        "type": "slider",
+        "value": 54,
+        "min": 1,
+        "max": 99,
+        "editable": true
+      },
+      "speedpct": {
+        "order": 3,
+        "text": "ui_speedpct",
+        "type": "slider",
+        "value": 52,
+        "min": 40,
+        "max": 180,
+        "editable": true
+      },
+      "showreeds": {
+        "order": 4,
+        "text": "ui_showreeds",
+        "type": "bool",
+        "value": true
+      },
+      "pointerinteract": {
+        "order": 5,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "copyblur": {
+        "order": 6,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 7,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 72,
+        "min": 10,
+        "max": 160,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "blockscale": {
+        "order": 8,
+        "text": "ui_blockscale",
+        "type": "slider",
+        "value": 100,
+        "min": 50,
+        "max": 150,
+        "editable": true
+      },
+      "accentrate": {
+        "order": 9,
+        "text": "ui_accentrate",
+        "type": "slider",
+        "value": 105,
+        "min": 0,
+        "max": 250,
+        "editable": true
+      },
+      "brightness": {
+        "order": 10,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 11,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.08 0.14 0.16"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_theme_ink_mist": "Ink Mist Lake",
+        "ui_theme_jade_dawn": "Jade Dawn",
+        "ui_theme_amber_dusk": "Amber Dusk",
+        "ui_theme_xuan_paper": "Xuan Paper Ink",
+        "ui_theme": "Color Palette",
+        "ui_layoutseed": "Layout Random Seed (1–99)",
+        "ui_speedpct": "Pace & Breeze (%)",
+        "ui_showreeds": "Lakeside Reeds",
+        "ui_pointerinteract": "Mouse Breeze Ripple",
+        "ui_copyblur": "Myopia Optical Soft Blur",
+        "ui_blurlevel": "Myopia Blur Strength (%)",
+        "ui_blockscale": "Code Block Size (%)",
+        "ui_accentrate": "Contrasting Accent Spark (%)",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color",
+        "ui_creditnotice": "Inspired by stackedlol/ascii-sharks (MIT License by drewdi)"
+      },
+      "zh-chs": {
+        "ui_theme_ink_mist": "烟雨素墨",
+        "ui_theme_jade_dawn": "青碧晓雾",
+        "ui_theme_amber_dusk": "残阳秋苇",
+        "ui_theme_xuan_paper": "素宣烟雨",
+        "ui_theme": "配色预设",
+        "ui_layoutseed": "画面排列随机种子（1–99）",
+        "ui_speedpct": "律动节奏（%）",
+        "ui_showreeds": "岸边芦苇荡",
+        "ui_pointerinteract": "鼠标拂苇与湖面微澜",
+        "ui_copyblur": "高度近视柔焦滤镜",
+        "ui_blurlevel": "近视模糊强度（%）",
+        "ui_blockscale": "代码块颗粒大小（%）",
+        "ui_accentrate": "异色跳动比例（%）",
+        "ui_brightness": "整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色",
+        "ui_creditnotice": "灵感致敬开源项目 stackedlol/ascii-sharks（MIT 协议，原作者 drewdi）"
+      },
+      "zh-cht": {
+        "ui_theme_ink_mist": "煙雨素墨",
+        "ui_theme_jade_dawn": "青碧曉霧",
+        "ui_theme_amber_dusk": "殘陽秋葦",
+        "ui_theme_xuan_paper": "素宣煙雨",
+        "ui_theme": "配色預設",
+        "ui_layoutseed": "畫面排列隨機種子（1–99）",
+        "ui_speedpct": "律動節奏（%）",
+        "ui_showreeds": "岸邊蘆葦蕩",
+        "ui_pointerinteract": "滑鼠拂葦與湖面微瀾",
+        "ui_copyblur": "高度近視柔焦濾鏡",
+        "ui_blurlevel": "近視模糊強度（%）",
+        "ui_blockscale": "程式碼塊顆粒大小（%）",
+        "ui_accentrate": "異色跳動比例（%）",
+        "ui_brightness": "整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色",
+        "ui_creditnotice": "靈感致敬開源專案 stackedlol/ascii-sharks（MIT 協議，原作者 drewdi）"
+      }
+    }
+  }
+}

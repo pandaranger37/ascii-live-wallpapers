@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License, Copyright (c) 2026 drewdi) -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Cloud Peaks · 云海群峰</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F4F4EE;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <script src="./engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var canvas = document.getElementById("scene");
+      var engine = new window.AsciiCloudEaglesEngine(canvas, {
+        theme: "ink_summit",
+        seed: 41,
+        speedScale: 0.81,
+        accentRate: 1.03,
+        copyBlur: true,
+        blurLevel: 0.83,
+        blockScale: 0.87,
+        brightness: 1.0,
+        dpr: Math.min(1.5, window.devicePixelRatio || 1)
+      });
+
+      function applyProps(p) {
+        if (!p) return;
+        if (p.theme && p.theme.value) {
+          engine.setTheme(p.theme.value);
+          document.body.style.background = p.theme.value === "ink_summit" ? "#F4F4EE" : "#080A10";
+        }
+        if (p.layoutseed && p.layoutseed.value != null && engine.setSeed) engine.setSeed(Number(p.layoutseed.value));
+        if (p.speedpct && p.speedpct.value != null && engine.setSpeedScale) engine.setSpeedScale(Number(p.speedpct.value) / 100);
+        if (p.cloudspeed && p.cloudspeed.value != null) engine.setCloudSpeed(Number(p.cloudspeed.value) / 100);
+        if (p.eaglecount && p.eaglecount.value != null) engine.setEagleCount(Number(p.eaglecount.value));
+        if (p.pointerinteract && typeof p.pointerinteract.value === "boolean") engine.setPointerEnabled(p.pointerinteract.value);
+        if (p.copyblur && typeof p.copyblur.value === "boolean") engine.setCopyBlur(p.copyblur.value);
+        if (p.blurlevel && p.blurlevel.value != null) engine.setBlurLevel(Number(p.blurlevel.value) / 100);
+        if (p.blockscale && p.blockscale.value != null && engine.setBlockScale) engine.setBlockScale(Number(p.blockscale.value) / 100);
+        if (p.accentrate && p.accentrate.value != null && engine.setAccentRate) engine.setAccentRate(Number(p.accentrate.value) / 100);
+        if (p.brightness && p.brightness.value != null) engine.setBrightness(Number(p.brightness.value) / 100);
+      }
+
+      window.wallpaperPropertyListener = {
+        applyUserProperties: function (properties) { applyProps(properties); },
+        applyGeneralProperties: function (properties) {
+          if (properties && typeof properties.fps === "number" && properties.fps > 0) {
+            engine.setTargetFps(properties.fps);
+          }
+        },
+        setPaused: function (isPaused) { engine.setPaused(Boolean(isPaused)); }
+      };
+
+      window.__wallpaperEngine = engine;
+      window.__applyProps = applyProps;
+    })();
+  </script>
+</body>
+</html>

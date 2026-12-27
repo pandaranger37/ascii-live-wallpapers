@@ -1,0 +1,203 @@
+{
+  "title": "ASCII Sakura Boulevard · 樱花大道",
+  "description": "Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License by drewdi). Part of ASCII Nature Wallpapers Vol. 1 (pure HTML5 Canvas 2D, zero dependencies, 99 procedural seeds).\n\n灵感源于并致敬 GitHub 开源项目 stackedlol/ascii-sharks（MIT License，原作者 drewdi）。收录于「自然代码动态壁纸 Vol. 1」（纯 Canvas 2D 零依赖，99 号随机种子与多配色实时可调）。\n\nOriginal 100% procedural 2D ASCII cherry-blossom tunnel avenue wallpaper (zero rain, zero external dependencies). An overwhelming luminous arched sakura canopy with true 3-layer 3D depth occlusion (back canopy clouds, grounded calligraphic cherry trunks & curving boughs, and overhanging front blossom clouds) fills the upper 78% of the screen over a FIXED two-lane perspective asphalt road with warm breathing roadside streetlamps, 1–2 passing ASCII cars, and strolling roadside pedestrians (solo walkers and intimate side-by-side pairs with coats, scarves, bags, or translucent umbrellas catching golden lamplight). Across all 99 random seeds, the road and streetlamps stay locked while the grounded sakura trees, 3-layer blossoms, and strolling pedestrians vary organically.\n\n原创纯代码 2D ASCII 樱花隧道与漫步车影动态壁纸（零雨滴、99 号确定性随机种子）。铺天盖地的樱花拱廊采用真正的三层 3D 真树遮挡层次（后层花云 → 落地粗壮弯曲树干与主枝 → 前层垂挂花团），每一朵花簇皆由有根樱树与枝桠真实托举；下方为带暖橘色中心虚线与 7 盏夜间呼吸暖灯的固定透视双车道柏油路——全 99 种子道路与路灯恒定不变，双车道间有 1–2 辆车缓缓穿梭，两侧樱花路肩随种子与时段随机演化出独行、结伴同行或撑伞慢步的夜行剪影。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": [
+    "Nature",
+    "Relaxing",
+    "Landscape",
+    "Abstract"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "creditnotice": {
+        "order": 0,
+        "text": "ui_creditnotice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "sakura_tunnel",
+        "options": [
+          {
+            "value": "sakura_tunnel",
+            "label": "ui_theme_sakura_tunnel"
+          },
+          {
+            "value": "night_sakura",
+            "label": "ui_theme_night_sakura"
+          },
+          {
+            "value": "moon_plum",
+            "label": "ui_theme_moon_plum"
+          }
+        ]
+      },
+      "layoutseed": {
+        "order": 2,
+        "text": "ui_layoutseed",
+        "type": "slider",
+        "value": 37,
+        "min": 1,
+        "max": 99,
+        "editable": true
+      },
+      "speedpct": {
+        "order": 3,
+        "text": "ui_speedpct",
+        "type": "slider",
+        "value": 45,
+        "min": 20,
+        "max": 250,
+        "editable": true
+      },
+      "petalcount": {
+        "order": 4,
+        "text": "ui_petalcount",
+        "type": "slider",
+        "value": 240,
+        "min": 60,
+        "max": 480,
+        "editable": true
+      },
+      "treedensity": {
+        "order": 5,
+        "text": "ui_treedensity",
+        "type": "slider",
+        "value": 5,
+        "min": 2,
+        "max": 8,
+        "editable": true
+      },
+      "windstrength": {
+        "order": 6,
+        "text": "ui_windstrength",
+        "type": "slider",
+        "value": 72,
+        "min": 10,
+        "max": 180,
+        "editable": true
+      },
+      "pointerinteract": {
+        "order": 7,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "copyblur": {
+        "order": 8,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 9,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 80,
+        "min": 10,
+        "max": 160,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "blockscale": {
+        "order": 10,
+        "text": "ui_blockscale",
+        "type": "slider",
+        "value": 100,
+        "min": 50,
+        "max": 150,
+        "editable": true
+      },
+      "accentrate": {
+        "order": 11,
+        "text": "ui_accentrate",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 250,
+        "editable": true
+      },
+      "brightness": {
+        "order": 12,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 13,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.20 0.08 0.16"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_theme_sakura_tunnel": "Backlit Sakura Tunnel",
+        "ui_theme_night_sakura": "Midnight Sakura Road",
+        "ui_theme_moon_plum": "Twilight Lavender Arch",
+        "ui_theme": "Color Palette",
+        "ui_layoutseed": "Sakura Layout Seed (1–99)",
+        "ui_speedpct": "Animation Speed (%)",
+        "ui_petalcount": "Falling Petals Blizzard",
+        "ui_treedensity": "Blossom Fullness (2–8)",
+        "ui_windstrength": "Breeze Strength (%)",
+        "ui_pointerinteract": "Mouse Petal Swirl & Shake",
+        "ui_copyblur": "Myopia Optical Soft Blur",
+        "ui_blurlevel": "Myopia Blur Strength (%)",
+        "ui_blockscale": "Code Block Size (%)",
+        "ui_accentrate": "Contrasting Accent Spark (%)",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color",
+        "ui_creditnotice": "Inspired by stackedlol/ascii-sharks (MIT License by drewdi)"
+      },
+      "zh-chs": {
+        "ui_theme_sakura_tunnel": "樱花隧道",
+        "ui_theme_night_sakura": "暗夜樱道",
+        "ui_theme_moon_plum": "暮紫花廊",
+        "ui_theme": "配色预设",
+        "ui_layoutseed": "夜樱排列随机种子（1–99 号）",
+        "ui_speedpct": "整体律动速度（%）",
+        "ui_petalcount": "漫天花瓣数量",
+        "ui_treedensity": "夜樱浓密度（2–8）",
+        "ui_windstrength": "微风强弱（%）",
+        "ui_pointerinteract": "鼠标拂风与点击抖落花瓣",
+        "ui_copyblur": "高度近视柔焦滤镜",
+        "ui_blurlevel": "近视模糊强度（%）",
+        "ui_blockscale": "代码块颗粒大小（%）",
+        "ui_accentrate": "异色跳动比例（%）",
+        "ui_brightness": "整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色",
+        "ui_creditnotice": "灵感致敬开源项目 stackedlol/ascii-sharks（MIT 协议，原作者 drewdi）"
+      },
+      "zh-cht": {
+        "ui_theme_sakura_tunnel": "櫻花隧道",
+        "ui_theme_night_sakura": "暗夜櫻道",
+        "ui_theme_moon_plum": "暮紫花廊",
+        "ui_theme": "配色預設",
+        "ui_layoutseed": "夜櫻排列隨機種子（1–99 號）",
+        "ui_speedpct": "整體律動速度（%）",
+        "ui_petalcount": "漫天花瓣數量",
+        "ui_treedensity": "夜櫻濃密度（2–8）",
+        "ui_windstrength": "微風強弱（%）",
+        "ui_pointerinteract": "滑鼠拂風與點擊抖落花瓣",
+        "ui_copyblur": "高度近視柔焦濾鏡",
+        "ui_blurlevel": "近視模糊強度（%）",
+        "ui_blockscale": "程式碼塊顆粒大小（%）",
+        "ui_accentrate": "異色跳動比例（%）",
+        "ui_brightness": "整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色",
+        "ui_creditnotice": "靈感致敬開源專案 stackedlol/ascii-sharks（MIT 協議，原作者 drewdi）"
+      }
+    }
+  }
+}

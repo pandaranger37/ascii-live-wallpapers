@@ -1,0 +1,191 @@
+{
+  "title": "ASCII Cloud Peaks · 云海群峰",
+  "description": "Inspired by stackedlol/ascii-sharks (https://github.com/stackedlol/ascii-sharks, MIT License by drewdi). Part of ASCII Nature Wallpapers Vol. 1 (pure HTML5 Canvas 2D, zero dependencies, 99 procedural seeds).\n\n灵感源于并致敬 GitHub 开源项目 stackedlol/ascii-sharks（MIT License，原作者 drewdi）。收录于「自然代码动态壁纸 Vol. 1」（纯 Canvas 2D 零依赖，99 号随机种子与多配色实时可调）。\n\nOriginal poetic Chinese ink-wash Shanshui cloud-sea 2D ASCII wallpaper. Generous breathing space, faint ghost distant peaks, and deep ink ridges melting seamlessly into flowing luminous cloud valleys with living jumping glyphs and 3-tier trajectory-sized edges (including light Xuan-paper Shanshui mode). Zero humans, zero external dependencies.\n\n原创中式水墨意境云海群峰 2D ASCII 代码壁纸（零外部依赖、零人类元素、真随机永不循环）。大片留白、淡远幽峰与左主右斜浓墨群山融于流动烟岚云海，采用 3 阶边缘无框小符→有框大符与异步跳动点睛色（内置玄夜水墨、青绿烟岚与素宣水墨白底国画三套配色），鼠标可轻拂山谷拨散流云。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": [
+    "Nature",
+    "Animal",
+    "Landscape",
+    "Relaxing"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "creditnotice": {
+        "order": 0,
+        "text": "ui_creditnotice",
+        "type": "text"
+      },
+      "theme": {
+        "order": 1,
+        "text": "ui_theme",
+        "type": "combo",
+        "value": "ink_summit",
+        "options": [
+          {
+            "value": "dawn_peaks",
+            "label": "ui_theme_dawn_peaks"
+          },
+          {
+            "value": "celadon_mist",
+            "label": "ui_theme_celadon_mist"
+          },
+          {
+            "value": "ink_summit",
+            "label": "ui_theme_ink_summit"
+          }
+        ]
+      },
+      "layoutseed": {
+        "order": 2,
+        "text": "ui_layoutseed",
+        "type": "slider",
+        "value": 41,
+        "min": 1,
+        "max": 99,
+        "editable": true
+      },
+      "speedpct": {
+        "order": 3,
+        "text": "ui_speedpct",
+        "type": "slider",
+        "value": 81,
+        "min": 20,
+        "max": 250,
+        "editable": true
+      },
+      "cloudspeed": {
+        "order": 4,
+        "text": "ui_cloudspeed",
+        "type": "slider",
+        "value": 100,
+        "min": 25,
+        "max": 190,
+        "editable": true
+      },
+      "eaglecount": {
+        "order": 5,
+        "text": "ui_eaglecount",
+        "type": "slider",
+        "value": 2,
+        "min": 1,
+        "max": 4,
+        "editable": true
+      },
+      "pointerinteract": {
+        "order": 6,
+        "text": "ui_pointerinteract",
+        "type": "bool",
+        "value": true
+      },
+      "copyblur": {
+        "order": 7,
+        "text": "ui_copyblur",
+        "type": "bool",
+        "value": true
+      },
+      "blurlevel": {
+        "order": 8,
+        "text": "ui_blurlevel",
+        "type": "slider",
+        "value": 83,
+        "min": 10,
+        "max": 160,
+        "editable": true,
+        "condition": "copyblur.value == true"
+      },
+      "blockscale": {
+        "order": 9,
+        "text": "ui_blockscale",
+        "type": "slider",
+        "value": 87,
+        "min": 50,
+        "max": 150,
+        "editable": true
+      },
+      "accentrate": {
+        "order": 10,
+        "text": "ui_accentrate",
+        "type": "slider",
+        "value": 103,
+        "min": 0,
+        "max": 250,
+        "editable": true
+      },
+      "brightness": {
+        "order": 11,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 140,
+        "editable": true
+      },
+      "schemecolor": {
+        "order": 12,
+        "text": "ui_schemecolor",
+        "type": "color",
+        "value": "0.94 0.94 0.92"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "ui_theme_dawn_peaks": "Dark Ink Shanshui",
+        "ui_theme_celadon_mist": "Celadon Mist",
+        "ui_theme_ink_summit": "Xuan Paper Ink",
+        "ui_theme": "Color Palette",
+        "ui_layoutseed": "Layout Random Seed (1–99)",
+        "ui_speedpct": "Animation Speed (%)",
+        "ui_cloudspeed": "Cloud Drift Speed (%)",
+        "ui_eaglecount": "Distant Cranes / Eagles",
+        "ui_pointerinteract": "Mouse Mountain Mist Breeze",
+        "ui_copyblur": "Myopia Optical Soft Blur",
+        "ui_blurlevel": "Myopia Blur Strength (%)",
+        "ui_blockscale": "Code Block Size (%)",
+        "ui_accentrate": "Contrasting Accent Spark (%)",
+        "ui_brightness": "Overall Brightness (%)",
+        "ui_schemecolor": "Windows Accent Color",
+        "ui_creditnotice": "Inspired by stackedlol/ascii-sharks (MIT License by drewdi)"
+      },
+      "zh-chs": {
+        "ui_theme_dawn_peaks": "玄夜水墨",
+        "ui_theme_celadon_mist": "青绿烟岚",
+        "ui_theme_ink_summit": "素宣水墨",
+        "ui_theme": "配色预设",
+        "ui_layoutseed": "画面排列随机种子（1–99）",
+        "ui_speedpct": "动画速度（%）",
+        "ui_cloudspeed": "云海流速（%）",
+        "ui_eaglecount": "远空飞鸟数量",
+        "ui_pointerinteract": "鼠标轻拂山谷流云",
+        "ui_copyblur": "高度近视柔焦滤镜",
+        "ui_blurlevel": "近视模糊强度（%）",
+        "ui_blockscale": "代码块颗粒大小（%）",
+        "ui_accentrate": "异色跳动比例（%）",
+        "ui_brightness": "整体亮度（%）",
+        "ui_schemecolor": "Windows 主题呼应色",
+        "ui_creditnotice": "灵感致敬开源项目 stackedlol/ascii-sharks（MIT 协议，原作者 drewdi）"
+      },
+      "zh-cht": {
+        "ui_theme_dawn_peaks": "玄夜水墨",
+        "ui_theme_celadon_mist": "青綠煙嵐",
+        "ui_theme_ink_summit": "素宣水墨",
+        "ui_theme": "配色預設",
+        "ui_layoutseed": "畫面排列隨機種子（1–99）",
+        "ui_speedpct": "動畫速度（%）",
+        "ui_cloudspeed": "雲海流速（%）",
+        "ui_eaglecount": "遠空飛鳥數量",
+        "ui_pointerinteract": "滑鼠輕拂山谷流雲",
+        "ui_copyblur": "高度近視柔焦濾鏡",
+        "ui_blurlevel": "近視模糊強度（%）",
+        "ui_blockscale": "程式碼塊顆粒大小（%）",
+        "ui_accentrate": "異色跳動比例（%）",
+        "ui_brightness": "整體亮度（%）",
+        "ui_schemecolor": "Windows 主題呼應色",
+        "ui_creditnotice": "靈感致敬開源專案 stackedlol/ascii-sharks（MIT 協議，原作者 drewdi）"
+      }
+    }
+  }
+}
