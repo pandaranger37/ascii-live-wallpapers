@@ -138,6 +138,58 @@ Open **[https://pandaranger37.github.io/ascii-live-wallpapers/](https://pandaran
 
 ---
 
+---
+
+## Use as an AI IDE / Chat Background / 设为 AI 编程软件背景
+
+Because every scene is lightweight and comes with crisp covers (`preview.jpg`) and animated previews (`previews/*.gif`), you can also turn any wallpaper here into the **Home or Chat background** of your AI coding workspace.
+
+### Google Antigravity (`/theme` UI Theme Plugin)
+
+Google Antigravity natively supports **animated `.webp` (`<= 4 MiB`)**, `.png`, `.jpg`, and animated `.svg` backgrounds via a lightweight Theme Plugin under `~/.gemini/config/plugins/` *(note: `.gif` is not loaded directly — convert it to animated `.webp` in one command)*:
+
+1. **Convert any preview GIF to an animated `.webp` (`<= 4 MiB`)**:
+   ```bash
+   ffmpeg -i previews/00-deep-ocean-sharks.gif -vcodec libwebp -loop 0 -preset default -an -vsync 0 -q:v 72 assets/wallpaper.webp
+   ```
+2. **Create a 3-file Theme Plugin** at `~/.gemini/config/plugins/ascii-live-theme/`:
+   ```text
+   ~/.gemini/config/plugins/ascii-live-theme/
+   ├── plugin.json
+   ├── themes/ascii-deep-ocean.json
+   └── assets/wallpaper.webp
+   ```
+   - `plugin.json`:
+     ```json
+     {
+       "name": "ascii-live-theme",
+       "description": "Animated ASCII live wallpaper UI theme"
+     }
+     ```
+   - `themes/ascii-deep-ocean.json` *(adjust `opacity` so chat text stays crisp and easy to read)*:
+     ```json
+     {
+       "id": "ascii-deep-ocean",
+       "label": "ASCII Deep Ocean",
+       "mode": "dark",
+       "seeds": {
+         "background": "#070b0f",
+         "foreground": "#e6edf3",
+         "primary": "#38bdf8"
+       },
+       "wallpapers": {
+         "home": { "src": "assets/wallpaper.webp", "opacity": 0.90 },
+         "chat": { "src": "assets/wallpaper.webp", "opacity": 0.25 }
+       }
+     }
+     ```
+3. **Apply the Theme**: Open **Settings → Appearance → Preset** in Antigravity and pick **`ASCII Deep Ocean`** (or type `/theme` inside Antigravity and ask the agent to package any wallpaper from this repo for you automatically).
+
+### Browser New Tab & Other IDEs (VS Code / Cursor)
+
+- **Browser New Tab**: Point any custom New Tab extension to local `wallpapers/<name>/index.html` or the [Live Demo](https://pandaranger37.github.io/ascii-live-wallpapers/) URL.
+- **VS Code / Cursor**: Use the bundled 1080p `wallpapers/<name>/preview.jpg` or the converted animated `wallpaper.webp` with your preferred background theme extension.
+
 ## Credits & License
 
 - **Original Work & Inspiration**: [`stackedlol/ascii-sharks`](https://github.com/stackedlol/ascii-sharks) by **stackedlol (drewdi)** (`Copyright (c) 2026 drewdi`, MIT License).
