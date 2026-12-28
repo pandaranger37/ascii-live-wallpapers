@@ -249,10 +249,11 @@ Most open-source / local AI desktop apps natively support custom backgrounds or 
 
 ---
 
-## Roadmap / 后续更新
+## Ongoing Updates / 持续更新
 
-- **Vol. 2 (Next)** — 7 more worlds ready for release (`03 雪林不冻湖` / `04 风吹树林` / `05 荷塘锦鲤` / `06 英雄竹海` / `10 秋溪红叶` / `22 残荷墨影` / `23 踏雪寻踪`).
-- **Vol. 3 & Beyond** — Open to any theme, style, or interactive world.
+New procedural ASCII worlds are added regularly — open to any theme, mood, or visual experiment (nature, cosmos, sunlit interiors, seasons, and beyond). **Star** or **Watch** this repository to follow upcoming releases.
+
+本壁纸库正在持续稳定更新中，每隔数日便会陆续上线新的实时字符世界——不限题材与风格，涵盖自然、深空、空间光影、四季与更多互动实验。欢迎 **Star** 或 **Watch** 追踪后续更新。
 
 ---
 
