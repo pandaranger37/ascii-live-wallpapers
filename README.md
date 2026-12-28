@@ -18,106 +18,121 @@
 
 ---
 
-## Why This Pack? / 与常见 ASCII 项目的区别
+## Vol. 1 · 8 Live Wallpapers
 
-- **Living Bokeh Aesthetic**：Unlike raw sharp terminal ASCII, every scene pairs living asynchronous glyphs with an optional optical soft-blur & subtle vintage patina filter — toggle freely between dreamy light-and-shadow and razor-sharp characters.
-- **Zero Build, ~100–200 KB Each**：No `npm install`, no WebGL shader setup, no heavy looping MP4 videos. Open `index.html` in any browser or load `project.json` in Wallpaper Engine directly.
-- **Truly Non-Repeating Motion + 99 Procedural Seeds**：Real-time randomized physics, weather, and wildlife trajectories never loop; 99 layout seeds (`#1–#99`) plus multiple color palettes give every scene huge visual range.
-- **Wallpaper Engine Ready**：10–22 real-time EN / 简体中文 / 繁體中文 panel controls per wallpaper, plus native `setPaused(true)` zero-CPU/GPU sleep during fullscreen games.
-
----
-
-## Vol. 1 · 8 Live Wallpapers / 第一批 8 套实录动图
-
-### 1. 代码深海 · ASCII Deep Ocean (`00-deep-ocean-sharks`, Direct Remix of `stackedlol/ascii-sharks`)
+### 1. 代码深海 · ASCII Deep Ocean *(Direct Remix of `stackedlol/ascii-sharks`)*
 
 ![代码深海 preview](./previews/00-deep-ocean-sharks.gif)
 
-- Direct adaptation & homage to [`stackedlol/ascii-sharks`](https://github.com/stackedlol/ascii-sharks) (MIT License, Copyright (c) 2026 drewdi).
-- 8 marine species (abyssal blue whale, humpback whale, green turtle, hammerhead/thresher/tiger sharks, manta ray, small fish), 2 fish-school systems (including giant ribbon stream), open-ocean cruising, cursor scattering, and **22 real-time controls**.
-- Themes: `深海青金 Deep Teal` · `原版纯黑 Pure Black` | Folder: [`wallpapers/00-deep-ocean-sharks/`](./wallpapers/00-deep-ocean-sharks/)
+> *Sharks, whales, and drifting schools carved out of living text in the quiet abyss.*  
+> 深渊静默，流动的字符勾勒出鲨鱼、鲸影与游弋的鱼群——向 stackedlol/ascii-sharks 致敬。
+
+`深海青金 Deep Teal` · `原版纯黑 Pure Black` · [Open Folder `./wallpapers/00-deep-ocean-sharks/`](./wallpapers/00-deep-ocean-sharks/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/00-deep-ocean-sharks/index.html)
 
 ---
 
-### 2. 云海群峰 · ASCII Cloud Peaks (`18-cloud-eagles`)
+### 2. 云海群峰 · ASCII Cloud Peaks
 
 ![云海群峰 preview](./previews/18-cloud-eagles.gif)
 
-- 4-tier layered peaks with 6 distinct rock silhouettes, drifting wind-modulated cloud valleys, continuous color bleed, roaming high-altitude birds, and mouse breeze dispersal.
-- Themes: `素宣水墨 Xuan Paper` · `玄夜水墨 Dark Ink` · `青绿烟岚 Celadon Mist` | Folder: [`wallpapers/18-cloud-eagles/`](./wallpapers/18-cloud-eagles/)
+> *Ink mountains emerging and dissolving in drifting valley mist, swept aside at the touch of your cursor.*  
+> 墨峰在流动的山岚中时隐时现，指尖轻拂，云海随之散开。
+
+`素宣水墨 Xuan Paper` · `玄夜水墨 Dark Ink` · `青绿烟岚 Celadon Mist` · [Open Folder `./wallpapers/18-cloud-eagles/`](./wallpapers/18-cloud-eagles/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/18-cloud-eagles/index.html)
 
 ---
 
-### 3. 樱花大道 · ASCII Sakura Boulevard (`13-cherry-rain`)
+### 3. 樱花大道 · ASCII Sakura Boulevard
 
 ![樱花大道 preview](./previews/13-cherry-rain.gif)
 
-- Deep-perspective blossom boulevard with layered live-ASCII canopies, 3-depth drifting petals, passing vehicles with headlights, slow strolling silhouettes, and breathing streetlamps.
-- Themes: `樱花隧道 Sakura Tunnel` · `暗夜樱道 Night Sakura` · `暮紫花廊 Moonlit Plum` | Folder: [`wallpapers/13-cherry-rain/`](./wallpapers/13-cherry-rain/)
+> *A quiet blossom avenue stretching into the dusk — drifting petals, passing headlights, and softly breathing streetlamps.*  
+> 伸向暮色尽头的樱花长街，落瓣轻飘，车灯掠过，街灯缓缓呼吸。
+
+`樱花隧道 Sakura Tunnel` · `暗夜樱道 Night Sakura` · `暮紫花廊 Moonlit Plum` · [Open Folder `./wallpapers/13-cherry-rain/`](./wallpapers/13-cherry-rain/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/13-cherry-rain/index.html)
 
 ---
 
-### 4. 昼夜麦浪 · ASCII Golden Wheat Waves (`16-wheat-sunset`)
+### 4. 昼夜麦浪 · ASCII Golden Wheat Waves
 
 ![昼夜麦浪 preview](./previews/16-wheat-sunset.gif)
 
-- 11-layer perspective field with 3-tier mixed glyph blocks, irregular oblique wind waves, soft feathered horizon, 180s day/night sun-moon-stars cycle, plus a random-seed **Scarecrow & Perched Crows** Easter egg (~32% of seeds, e.g. `#9 / #37 / #64 / #87`).
-- Themes: `鎏金昼夜 Golden Harvest` · `绯霞秋麦 Rose Dusk` · `玄墨黑白 Ink Mono` | Folder: [`wallpapers/16-wheat-sunset/`](./wallpapers/16-wheat-sunset/)
+> *Wind sweeping across an endless wheat field as sun gives way to moonrise and quiet stars — with an occasional scarecrow & crows hidden in the distance.*  
+> 风起麦海，日落月升星河渐显；偶有远处的稻草人与乌鸦藏在随机的田野之间。
+
+`鎏金昼夜 Golden Harvest` · `绯霞秋麦 Rose Dusk` · `玄墨黑白 Ink Mono` · [Open Folder `./wallpapers/16-wheat-sunset/`](./wallpapers/16-wheat-sunset/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/16-wheat-sunset/index.html)
 
 ---
 
-### 5. 珊瑚海 · ASCII Coral Sea (`17-coral-reef`)
+### 5. 珊瑚海 · ASCII Coral Sea
 
 ![珊瑚海 preview](./previews/17-coral-reef.gif)
 
-- 5-layer 3D rocky reef with 13 rock-hugging coral species, roaming fish schools, shy clownfish & sea turtle, **reverse monochrome accent slider** (injects B&W glyphs into vivid corals), localized UV glow, plus a **10% distant deep-sea submarine** Easter egg (e.g. `#7 / #28 / #42`).
-- Themes: `蔚蓝礁谷 Sunlit Canyon` · `紫外荧光 UV Actinic` · `幽夜微光 Twilight Bio` | Folder: [`wallpapers/17-coral-reef/`](./wallpapers/17-coral-reef/)
+> *A sunlit underwater canyon alive with swaying reefs, shy clownfish, fluorescent night glow, and a rare distant submarine.*  
+> 阳光斜照的海底礁谷，珊瑚摇曳，暗夜亮起微弱荧光，偶尔有一艘小小潜艇自远方深海驶过。
+
+`蔚蓝礁谷 Sunlit Canyon` · `紫外荧光 UV Actinic` · `幽夜微光 Twilight Bio` · [Open Folder `./wallpapers/17-coral-reef/`](./wallpapers/17-coral-reef/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/17-coral-reef/index.html)
 
 ---
 
-### 6. 深海蓝鲸 · ASCII Abyssal Blue Whale (`11-whale-deep`)
+### 6. 深海蓝鲸 · ASCII Abyssal Blue Whale
 
 ![深海蓝鲸 preview](./previews/11-whale-deep.gif)
 
-- Fine dark-velvet ASCII grain, 14-segment flexible-spine blue whales cruising past 3 baitfish schools, 10 dynamic undulating light shafts, and a colossal half-screen abyssal silhouette gliding deep below.
-- Themes: `深渊湛蓝 Abyss Blue` · `翡翠海沟 Emerald Trench` · `暮靛深海 Twilight Indigo` | Folder: [`wallpapers/11-whale-deep/`](./wallpapers/11-whale-deep/)
+> *Beneath wavering shafts of ocean light, blue whales glide past silver schools while a vast shadow moves slowly through the deep.*  
+> 摇曳的水光之下，蓝鲸伴着银色鱼群缓缓游过，更深处还有一道巨大的黑影静静掠过深渊。
+
+`深渊湛蓝 Abyss Blue` · `翡翠海沟 Emerald Trench` · `暮靛深海 Twilight Indigo` · [Open Folder `./wallpapers/11-whale-deep/`](./wallpapers/11-whale-deep/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/11-whale-deep/index.html)
 
 ---
 
-### 7. 云烟野鹤 · ASCII Misty Wild Cranes (`12-crane-mist-lake`)
+### 7. 云烟野鹤 · ASCII Misty Wild Cranes
 
 ![云烟野鹤 preview](./previews/12-crane-mist-lake.gif)
 
-- 3-tier misty lake vista with fine-grained cranes cycling non-repeatingly between wading, water-runoff takeoffs, and smooth gliding landings, with subtle reed and water ripples on hover.
-- Themes: `烟雨素墨 Ink Mist` · `青碧晓雾 Jade Dawn` · `残阳秋苇 Amber Dusk` · `素宣烟雨 Xuan Paper` | Folder: [`wallpapers/12-crane-mist-lake/`](./wallpapers/12-crane-mist-lake/)
+> *Wild cranes wading through a misty ink lake — taking flight across the water and gliding back to stillness.*  
+> 烟雨湖畔，野鹤涉水、掠水而起，又沿着柔和的弧线落回寂静。
+
+`烟雨素墨 Ink Mist` · `青碧晓雾 Jade Dawn` · `残阳秋苇 Amber Dusk` · `素宣烟雨 Xuan Paper` · [Open Folder `./wallpapers/12-crane-mist-lake/`](./wallpapers/12-crane-mist-lake/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/12-crane-mist-lake/index.html)
 
 ---
 
-### 8. 烟雨荷塘 · ASCII Misty Lotus Pond (`21-lotus-rain`)
+### 8. 烟雨荷塘 · ASCII Misty Lotus Pond
 
 ![烟雨荷塘 preview](./previews/21-lotus-rain.gif)
 
-- Layered lotus clusters, soft-petal blooms, horizontal water-sliced reflections, distant perspective pads, and interactive rain ripples on hover or click.
-- Themes: `青黛烟雨 Misty Jade` · `玄墨白莲 Obsidian Lily` · `雾岚粉荷 Fog Blossom` | Folder: [`wallpapers/21-lotus-rain/`](./wallpapers/21-lotus-rain/)
+> *Soft rain falling over layered lotus leaves, breaking their reflections into quiet ripples.*  
+> 细雨落入层叠荷叶，把水中倒影轻轻揉碎成一圈圈涟漪。
+
+`青黛烟雨 Misty Jade` · `玄墨白莲 Obsidian Lily` · `雾岚粉荷 Fog Blossom` · [Open Folder `./wallpapers/21-lotus-rain/`](./wallpapers/21-lotus-rain/) · [Play Live ↗](https://pandaranger37.github.io/ascii-live-wallpapers/wallpapers/21-lotus-rain/index.html)
 
 ---
 
-## Roadmap / 后续持续更新
+## What Makes Them Tick / 共同特性
 
-- **Vol. 2 (Ready Next)**: 7 additional worlds already built (`03 雪林不冻湖` / `04 风吹树林` / `05 荷塘锦鲤` / `06 英雄竹海` / `10 秋溪红叶` / `22 残荷墨影` / `23 踏雪寻踪`).
-- **Vol. 3 & Beyond**: Expanding freely into new themes, styles, and interactive worlds — open to ideas via Issues.
+- **Living Bokeh & Crisp Modes** — Toggle smoothly between dreamy optical soft-blur patina and sharp raw ASCII characters.
+- **Zero Build, ~100–200 KB Each** — Pure Canvas 2D with no external CDN, no looping MP4s, and zero runtime dependencies.
+- **Truly Non-Repeating Motion + 99 Seeds** — Live randomized motion that never loops, paired with 99 layout seeds (`#1–#99`) and multiple color palettes.
+- **Wallpaper Engine Ready** — Full EN / 简体中文 / 繁體中文 real-time controls and automatic zero-CPU sleep when fullscreen apps or games run.
+
+---
+
+## Roadmap / 后续更新
+
+- **Vol. 2 (Next)** — 7 more worlds ready for release (`03 雪林不冻湖` / `04 风吹树林` / `05 荷塘锦鲤` / `06 英雄竹海` / `10 秋溪红叶` / `22 残荷墨影` / `23 踏雪寻踪`).
+- **Vol. 3 & Beyond** — Open to any theme, style, or interactive world.
 
 ---
 
 ## Quick Start / 使用方式
 
 ### Live Demo / 在线直接体验
-Open **[https://pandaranger37.github.io/ascii-live-wallpapers/](https://pandaranger37.github.io/ascii-live-wallpapers/)** directly in your browser (or download/clone this repo and double-click any `wallpapers/<name>/index.html`).
+Open **[https://pandaranger37.github.io/ascii-live-wallpapers/](https://pandaranger37.github.io/ascii-live-wallpapers/)** directly in your browser, or download/clone this repo and double-click any `wallpapers/<name>/index.html`.
 
 ### Use in Wallpaper Engine / 导入 Wallpaper Engine
 1. Download or clone this repository locally.
 2. Open **Wallpaper Engine** → **Wallpaper Editor** (壁纸编辑器) → **Open Wallpaper** → select any `wallpapers/<name>/project.json`.
-3. Tweak themes, seeds (`#1–#99`), speed, soft-blur patina, block size, and accent spark live in the right panel.
+3. Tweak themes, seeds, speed, soft-blur patina, block size, and accent spark live in the right panel.
 
 > **Tip**: Set Wallpaper Engine FPS to `30` or `60` and keep *"Other application fullscreen = Pause"* enabled for `0%` CPU/GPU impact during games.
 

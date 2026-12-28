@@ -34,10 +34,13 @@
     .card:hover { transform: translateY(-3px); border-color: #58a6ff; }
     .thumb { aspect-ratio: 16 / 9; background: #05070b; overflow: hidden; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .meta { padding: 14px 16px 16px; }
-    .meta h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
-    .meta p { font-size: 13px; color: #8b949e; }
-    .tag { display: inline-block; margin-top: 9px; font-size: 11.5px; color: #58a6ff; background: rgba(56,139,253,0.12); padding: 2px 8px; border-radius: 99px; }
+    .meta { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    .meta h2 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .meta p { font-size: 12.8px; color: #9ea7b3; font-style: italic; }
+    .meta p.zh { font-style: normal; color: #7d8590; margin-top: 4px; font-size: 12.5px; }
+    .tag { align-self: flex-start; margin-top: auto; padding-top: 10px; }
+    .tag::after { content: ""; }
+    .meta .tag { display: inline-block; margin-top: 12px; font-size: 11.5px; color: #58a6ff; background: rgba(56,139,253,0.12); padding: 2px 9px; border-radius: 99px; }
     footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #21262d; color: #8b949e; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     footer a { color: #58a6ff; text-decoration: none; }
   </style>
@@ -55,35 +58,35 @@
     <section class="grid">
       <a class="card" href="./wallpapers/00-deep-ocean-sharks/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/00-deep-ocean-sharks.gif" alt="ASCII Deep Ocean" loading="lazy" /></div>
-        <div class="meta"><h2>1. 代码深海 · ASCII Deep Ocean</h2><p>Direct remix of stackedlol/ascii-sharks — 8 marine species, ribbon fish stream, 22 controls.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>1. 代码深海 · ASCII Deep Ocean</h2><p>Sharks, whales, and drifting schools carved out of living text in the quiet abyss.</p><p class="zh">深渊静默，流动的字符勾勒出鲨鱼、鲸影与游弋的鱼群——向 stackedlol/ascii-sharks 致敬。</p><span class="tag">Launch Live ↗</span></div>
       </a>
       <a class="card" href="./wallpapers/18-cloud-eagles/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/18-cloud-eagles.gif" alt="ASCII Cloud Peaks" loading="lazy" /></div>
-        <div class="meta"><h2>2. 云海群峰 · ASCII Cloud Peaks</h2><p>4-tier ink peaks, drifting wind-modulated cloud valleys, roaming birds &amp; cursor breeze.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>2. 云海群峰 · ASCII Cloud Peaks</h2><p>Ink mountains emerging and dissolving in drifting valley mist, swept aside at the touch of your cursor.</p><p class="zh">墨峰在流动的山岚中时隐时现，指尖轻拂，云海随之散开。</p><span class="tag">Launch Live ↗</span></div>
       </a>
       <a class="card" href="./wallpapers/13-cherry-rain/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/13-cherry-rain.gif" alt="ASCII Sakura Boulevard" loading="lazy" /></div>
-        <div class="meta"><h2>3. 樱花大道 · ASCII Sakura Boulevard</h2><p>Deep-perspective blossom avenue, 3-depth falling petals, passing headlights &amp; streetlamps.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>3. 樱花大道 · ASCII Sakura Boulevard</h2><p>A quiet blossom avenue stretching into the dusk — drifting petals, passing headlights, and softly breathing streetlamps.</p><p class="zh">伸向暮色尽头的樱花长街，落瓣轻飘，车灯掠过，街灯缓缓呼吸。</p><span class="tag">Launch Live ↗</span></div>
       </a>
       <a class="card" href="./wallpapers/16-wheat-sunset/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/16-wheat-sunset.gif" alt="ASCII Golden Wheat Waves" loading="lazy" /></div>
-        <div class="meta"><h2>4. 昼夜麦浪 · ASCII Golden Wheat Waves</h2><p>11-layer wheat waves, 180s sun/moon/stars cycle &amp; random scarecrow + crows Easter egg.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>4. 昼夜麦浪 · ASCII Golden Wheat Waves</h2><p>Wind sweeping across an endless wheat field as sun gives way to moonrise and quiet stars — with an occasional scarecrow & crows hidden in the distance.</p><p class="zh">风起麦海，日落月升星河渐显；偶有远处的稻草人与乌鸦藏在随机的田野之间。</p><span class="tag">Launch Live ↗</span></div>
       </a>
       <a class="card" href="./wallpapers/17-coral-reef/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/17-coral-reef.gif" alt="ASCII Coral Sea" loading="lazy" /></div>
-        <div class="meta"><h2>5. 珊瑚海 · ASCII Coral Sea</h2><p>13 rock-hugging coral species, UV fluorescence, reverse B&amp;W accent &amp; 10% submarine egg.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>5. 珊瑚海 · ASCII Coral Sea</h2><p>A sunlit underwater canyon alive with swaying reefs, shy clownfish, fluorescent night glow, and a rare distant submarine.</p><p class="zh">阳光斜照的海底礁谷，珊瑚摇曳，暗夜亮起微弱荧光，偶尔有一艘小小潜艇自远方深海驶过。</p><span class="tag">Launch Live ↗</span></div>
       </a>
       <a class="card" href="./wallpapers/11-whale-deep/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/11-whale-deep.gif" alt="ASCII Abyssal Blue Whale" loading="lazy" /></div>
-        <div class="meta"><h2>6. 深海蓝鲸 · ASCII Abyssal Blue Whale</h2><p>14-segment flexible blue whales, 3 baitfish schools, 10 light shafts &amp; abyssal silhouette.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>6. 深海蓝鲸 · ASCII Abyssal Blue Whale</h2><p>Beneath wavering shafts of ocean light, blue whales glide past silver schools while a vast shadow moves slowly through the deep.</p><p class="zh">摇曳的水光之下，蓝鲸伴着银色鱼群缓缓游过，更深处还有一道巨大的黑影静静掠过深渊。</p><span class="tag">Launch Live ↗</span></div>
       </a>
       <a class="card" href="./wallpapers/12-crane-mist-lake/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/12-crane-mist-lake.gif" alt="ASCII Misty Wild Cranes" loading="lazy" /></div>
-        <div class="meta"><h2>7. 云烟野鹤 · ASCII Misty Wild Cranes</h2><p>3-tier misty lake with non-repeating crane wading, water-runoff takeoffs &amp; gliding landings.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>7. 云烟野鹤 · ASCII Misty Wild Cranes</h2><p>Wild cranes wading through a misty ink lake — taking flight across the water and gliding back to stillness.</p><p class="zh">烟雨湖畔，野鹤涉水、掠水而起，又沿着柔和的弧线落回寂静。</p><span class="tag">Launch Live ↗</span></div>
       </a>
       <a class="card" href="./wallpapers/21-lotus-rain/index.html" target="_blank" rel="noopener">
         <div class="thumb"><img src="./previews/21-lotus-rain.gif" alt="ASCII Misty Lotus Pond" loading="lazy" /></div>
-        <div class="meta"><h2>8. 烟雨荷塘 · ASCII Misty Lotus Pond</h2><p>Layered lotus clusters, horizontal water-sliced reflections &amp; interactive rain ripples.</p><span class="tag">Launch Live ↗</span></div>
+        <div class="meta"><h2>8. 烟雨荷塘 · ASCII Misty Lotus Pond</h2><p>Soft rain falling over layered lotus leaves, breaking their reflections into quiet ripples.</p><p class="zh">细雨落入层叠荷叶，把水中倒影轻轻揉碎成一圈圈涟漪。</p><span class="tag">Launch Live ↗</span></div>
       </a>
     </section>
     <footer>
