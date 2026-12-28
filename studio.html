@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Live Wallpapers · Interactive Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #06090e;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      display: block;
+      background: #06090e;
+    }
+
+    /* Subtle floating trigger when panel is hidden */
+    #open-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(12, 17, 24, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #e6edf3;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: opacity 0.22s ease, transform 0.18s ease, border-color 0.18s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #open-pill.visible {
+      opacity: 0.85;
+      pointer-events: auto;
+    }
+    #open-pill.visible:hover {
+      opacity: 1;
+      border-color: rgba(88, 166, 255, 0.75);
+    }
+    body.clean-mode #open-pill.visible {
+      opacity: 0;
+    }
+    body.clean-mode:hover #open-pill.visible,
+    body.clean-mode #open-pill.visible:hover {
+      opacity: 0.78;
+    }
+
+    /* Vertical right-side studio panel */
+    #panel {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      bottom: 14px;
+      width: 344px;
+      max-width: calc(100vw - 28px);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(11, 16, 23, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    #panel.collapsed {
+      transform: translateX(calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .panel-head {
+      padding: 13px 15px 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #f0f6fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #8b949e;
+      margin-top: 2px;
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.05);
+      color: #c9d1d9;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(88, 166, 255, 0.16);
+      border-color: rgba(88, 166, 255, 0.55);
+      color: #ffffff;
+    }
+
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .panel-body::-webkit-scrollbar { width: 5px; }
+    .panel-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 99px; }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #7d8590;
+      margin-bottom: 6px;
+    }
+    .card-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    select.ctrl-select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0d131b;
+      color: #e6edf3;
+      font-size: 12.5px;
+      outline: none;
+      cursor: pointer;
+    }
+    select.ctrl-select:focus { border-color: #58a6ff; }
+
+    .prop-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .prop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #c9d1d9;
+    }
+    .prop-val-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .prop-num {
+      width: 56px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.35);
+      color: #79c0ff;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      outline: none;
+    }
+    .prop-num:focus { border-color: #58a6ff; }
+
+    input[type="range"].ctrl-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(88,166,255,0.62) 0%, rgba(121,192,255,0.22) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].ctrl-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f0f6fc;
+      border: 2px solid #58a6ff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].ctrl-range::-webkit-slider-thumb:hover { transform: scale(1.14); }
+
+    .bool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #c9d1d9;
+      cursor: pointer;
+    }
+    .bool-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #58a6ff;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .btn-row.three { grid-template-columns: 1fr 1fr 1fr; }
+    .btn {
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6edf3;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn.primary {
+      background: rgba(56, 139, 253, 0.22);
+      border-color: rgba(88, 166, 255, 0.62);
+      color: #dbeafe;
+    }
+    .btn.primary:hover {
+      background: rgba(56, 139, 253, 0.34);
+    }
+    .btn.recording {
+      background: rgba(248, 81, 73, 0.26);
+      border-color: rgba(248, 81, 73, 0.78);
+      color: #ffd8d6;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .mini-btn {
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(88, 166, 255, 0.45);
+      background: rgba(56, 139, 253, 0.16);
+      color: #a5d6ff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(56, 139, 253, 0.3); color: #fff; }
+
+    .export-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .export-opts label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: #8b949e;
+    }
+
+    .progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .progress-wrap.active { display: flex; }
+    .progress-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #f85149;
+      transition: width 0.12s linear;
+    }
+    .status-note {
+      font-size: 11.5px;
+      color: #8b949e;
+      line-height: 1.45;
+    }
+    .status-note strong { color: #e6edf3; }
+
+    .code-box {
+      position: relative;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 8px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: #a5d6ff;
+      line-height: 1.45;
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+    .code-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tab-group { display: flex; gap: 4px; }
+    .tab-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: transparent;
+      color: #8b949e;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(88, 166, 255, 0.18);
+      border-color: rgba(88, 166, 255, 0.55);
+      color: #e6edf3;
+    }
+
+    .panel-foot {
+      padding: 9px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #7d8590;
+    }
+    .panel-foot a { color: #58a6ff; text-decoration: none; }
+    .panel-foot a:hover { text-decoration: underline; }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 34, 0.92);
+      border: 1px solid rgba(88, 166, 255, 0.5);
+      color: #f0f6fc;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <iframe id="stage" title="ASCII Live Wallpaper"></iframe>
+
+  <button id="open-pill" type="button" title="Show Studio Panel (H)">
+    <span>☰</span>
+    <span data-i18n="openStudio">Studio</span>
+  </button>
+
+  <aside id="panel" aria-label="Wallpaper Studio Controls">
+    <div class="panel-head">
+      <div class="brand">
+        <div class="brand-title" data-i18n="title">ASCII Wallpaper Studio</div>
+        <div class="brand-sub" data-i18n="subtitle">No Wallpaper Engine required · H Hide · F Fullscreen</div>
+      </div>
+      <div class="head-actions">
+        <button id="btn-lang" class="icon-btn" type="button">中文</button>
+        <button id="btn-fs" class="icon-btn" type="button" title="Fullscreen (F)">⛶</button>
+        <button id="btn-hide" class="icon-btn" type="button" title="Hide Panel (H)">✕</button>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <!-- Scene Picker -->
+      <div>
+        <div class="section-title" data-i18n="secScene">Scene</div>
+        <div class="card-box">
+          <select id="scene-select" class="ctrl-select"></select>
+          <div class="btn-row three">
+            <button id="btn-rand-seed" class="btn primary" type="button" data-i18n="randSeed">🎲 Seed</button>
+            <button id="btn-reset" class="btn" type="button" data-i18n="reset">↺ Reset</button>
+            <button id="btn-copy-url" class="btn" type="button" data-i18n="copyUrl">🔗 Clean URL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Parameters -->
+      <div>
+        <div class="section-title" data-i18n="secParams">Parameters</div>
+        <div id="props-container" class="card-box">
+          <div class="status-note">Loading controls…</div>
+        </div>
+      </div>
+
+      <!-- Loop Exporter -->
+      <div>
+        <div class="section-title" data-i18n="secExport">Export Loop &amp; AI Background</div>
+        <div class="card-box">
+          <div class="status-note" data-i18n="exportDesc">
+            Captures the raw canvas directly — <strong>zero UI, zero screen cropping</strong>. Ready for Antigravity, Cursor, VS Code, ChatGPT/Claude (Stylus), or Lively/Plash.
+          </div>
+          <div class="export-opts">
+            <label>
+              <span data-i18n="duration">Loop Length</span>
+              <select id="rec-dur" class="ctrl-select">
+                <option value="6">6s (Light)</option>
+                <option value="10" selected>10s (Balanced)</option>
+                <option value="14">14s (Slow Drift)</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="fps">Frame Rate</span>
+              <select id="rec-fps" class="ctrl-select">
+                <option value="24">24 fps</option>
+                <option value="30" selected>30 fps</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="btn-record" class="btn primary" type="button" data-i18n="recordBtn">⏺ Record Loop (.webm)</button>
+            <button id="btn-snap" class="btn" type="button" data-i18n="snapBtn">📷 Snapshot (.png)</button>
+          </div>
+          <div id="rec-progress-wrap" class="progress-wrap">
+            <div class="progress-track"><div id="rec-progress-fill" class="progress-fill"></div></div>
+            <div id="rec-status" class="status-note"></div>
+          </div>
+
+          <div class="code-tabs">
+            <div class="tab-group">
+              <button id="tab-webp" class="tab-btn active" type="button">Seamless .webp</button>
+              <button id="tab-mp4" class="tab-btn" type="button">Seamless .mp4</button>
+            </div>
+            <button id="btn-copy-ffmpeg" class="mini-btn" type="button" data-i18n="copyCmd">Copy ffmpeg</button>
+          </div>
+          <div id="ffmpeg-cmd" class="code-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <a href="./index.html" data-i18n="backGallery">← Gallery</a>
+      <a href="https://github.com/pandaranger37/ascii-live-wallpapers" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </aside>
+
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SCENES = [
+        { id: "00-deep-ocean-sharks", zh: "1. 代码深海", en: "1. ASCII Deep Ocean" },
+        { id: "18-cloud-eagles",      zh: "2. 云海群峰", en: "2. ASCII Cloud Peaks" },
+        { id: "13-cherry-rain",       zh: "3. 樱花大道", en: "3. ASCII Sakura Boulevard" },
+        { id: "16-wheat-sunset",      zh: "4. 昼夜麦浪", en: "4. ASCII Golden Wheat Waves" },
+        { id: "17-coral-reef",        zh: "5. 珊瑚海",   en: "5. ASCII Coral Sea" },
+        { id: "11-whale-deep",        zh: "6. 深海蓝鲸", en: "6. ASCII Abyssal Blue Whale" },
+        { id: "12-crane-mist-lake",   zh: "7. 云烟野鹤", en: "7. ASCII Misty Wild Cranes" },
+        { id: "21-lotus-rain",        zh: "8. 烟雨荷塘", en: "8. ASCII Misty Lotus Pond" }
+      ];
+
+      var I18N = {
+        en: {
+          openStudio: "Studio",
+          title: "ASCII Wallpaper Studio",
+          subtitle: "No Wallpaper Engine needed · H Hide · F Fullscreen",
+          secScene: "Scene",
+          secParams: "Live Parameters",
+          secExport: "Export Seamless Loop & AI Background",
+          randSeed: "🎲 Seed",
+          reset: "↺ Reset",
+          copyUrl: "🔗 Clean URL",
+          exportDesc: "Captures the raw canvas directly — <strong>zero UI, zero cropping</strong>. Ready for Antigravity, Cursor, VS Code, ChatGPT/Claude (Stylus), or Lively/Plash.",
+          duration: "Clip Length",
+          fps: "Frame Rate",
+          recordBtn: "⏺ Record Loop (.webm)",
+          stopBtn: "⏹ Stop Recording",
+          snapBtn: "📷 Snapshot (.png)",
+          copyCmd: "Copy ffmpeg",
+          backGallery: "← All Wallpapers",
+          langSwitch: "中文",
+          noSeed: "This scene uses continuous live randomness (no fixed seed).",
+          copiedUrl: "Clean wallpaper URL copied (paste into Lively / Plash / Browser)",
+          copiedCmd: "Seamless loop ffmpeg command copied!",
+          snapSaved: "PNG snapshot downloaded!",
+          recDone: "Clean canvas WebM downloaded! Run ffmpeg below for a seamless cross-fade loop.",
+          recUnsupported: "MediaRecorder / captureStream is not supported in this browser.",
+          recRecording: "Recording clean canvas… {cur}s / {tot}s",
+          resetDone: "Reset to curated defaults"
+        },
+        zh: {
+          openStudio: "调参面板",
+          title: "ASCII 动态壁纸在线调参台",
+          subtitle: "无需 Wallpaper Engine · H 隐藏面板 · F 全屏",
+          secScene: "切换壁纸",
+          secParams: "实时参数调试",
+          secExport: "一键导出无裁剪循环素材（AI 背景专用）",
+          randSeed: "🎲 随机种子",
+          reset: "↺ 恢复默认",
+          copyUrl: "🔗 复制纯净链接",
+          exportDesc: "直接抓取底层画布像素，<strong>无界面、无需录屏抠图</strong>；选好种子后一键导出，适配反重力、Cursor、VS Code、ChatGPT/Claude 及 Lively/Plash。",
+          duration: "录制时长",
+          fps: "帧率",
+          recordBtn: "⏺ 录制循环 (.webm)",
+          stopBtn: "⏹ 停止录制",
+          snapBtn: "📷 导出静图 (.png)",
+          copyCmd: "复制 ffmpeg 命令",
+          backGallery: "← 返回壁纸画廊",
+          langSwitch: "EN",
+          noSeed: "该壁纸为全实时游弋随机模式，无需固定种子。",
+          copiedUrl: "已复制纯净壁纸链接（可直接粘贴到 Lively / Plash / 浏览器新标签页）",
+          copiedCmd: "已复制首尾淡入淡出无缝循环 ffmpeg 命令！",
+          snapSaved: "高清 PNG 静图已下载！",
+          recDone: "纯净画布 WebM 已下载！运行下方命令可生成首尾无缝过渡的动图。",
+          recUnsupported: "当前浏览器不支持 canvas.captureStream / MediaRecorder 录制。",
+          recRecording: "正在直接录制纯净画布… {cur}s / {tot}s",
+          resetDone: "已恢复推荐默认参数"
+        }
+      };
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var lang = urlParams.get("lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      if (lang !== "zh" && lang !== "en") lang = "en";
+
+      var isCleanMode = urlParams.get("clean") === "1" || urlParams.get("clean") === "true";
+      var currentSceneId = urlParams.get("scene") || SCENES[1].id;
+      if (!SCENES.some(function (s) { return s.id === currentSceneId; })) currentSceneId = SCENES[0].id;
+
+      var currentSchema = null; // project.json data
+      var currentValues = {};   // prop key -> value
+      var defaultValues = {};   // prop key -> default value
+      var ffmpegMode = "webp";  // 'webp' | 'mp4'
+      var lastRecordedFilename = null;
+      var activeRecorder = null;
+      var activeTimer = null;
+      var iframeReady = false;
+      var pendingInitialOverrides = {};
+
+      urlParams.forEach(function (val, key) {
+        if (key === "scene" || key === "clean" || key === "lang") return;
+        pendingInitialOverrides[key] = val;
+      });
+
+      var stage = document.getElementById("stage");
+      var panel = document.getElementById("panel");
+      var openPill = document.getElementById("open-pill");
+      var sceneSelect = document.getElementById("scene-select");
+      var propsContainer = document.getElementById("props-container");
+      var btnLang = document.getElementById("btn-lang");
+      var btnFs = document.getElementById("btn-fs");
+      var btnHide = document.getElementById("btn-hide");
+      var btnRandSeed = document.getElementById("btn-rand-seed");
+      var btnReset = document.getElementById("btn-reset");
+      var btnCopyUrl = document.getElementById("btn-copy-url");
+      var btnRecord = document.getElementById("btn-record");
+      var btnSnap = document.getElementById("btn-snap");
+      var recDur = document.getElementById("rec-dur");
+      var recFps = document.getElementById("rec-fps");
+      var recProgressWrap = document.getElementById("rec-progress-wrap");
+      var recProgressFill = document.getElementById("rec-progress-fill");
+      var recStatus = document.getElementById("rec-status");
+      var tabWebp = document.getElementById("tab-webp");
+      var tabMp4 = document.getElementById("tab-mp4");
+      var btnCopyFfmpeg = document.getElementById("btn-copy-ffmpeg");
+      var ffmpegCmdEl = document.getElementById("ffmpeg-cmd");
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      function t(key) {
+        return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+      }
+
+      function setPanelVisible(visible) {
+        if (visible) {
+          panel.classList.remove("collapsed");
+          openPill.classList.remove("visible");
+        } else {
+          panel.classList.add("collapsed");
+          openPill.classList.add("visible");
+        }
+      }
+
+      function applyStaticI18n() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n");
+          if (k === "exportDesc") el.innerHTML = t(k);
+          else el.textContent = t(k);
+        });
+        btnLang.textContent = t("langSwitch");
+        if (activeRecorder && activeRecorder.state === "recording") {
+          btnRecord.textContent = t("stopBtn");
+        }
+        renderSceneSelect();
+        if (currentSchema) renderControls();
+      }
+
+      function renderSceneSelect() {
+        sceneSelect.innerHTML = "";
+        SCENES.forEach(function (s) {
+          var opt = document.createElement("option");
+          opt.value = s.id;
+          opt.textContent = lang === "zh" ? (s.zh + " · " + s.en.replace(/^\d+\.\s*/, "")) : s.en;
+          if (s.id === currentSceneId) opt.selected = true;
+          sceneSelect.appendChild(opt);
+        });
+      }
+
+      function resolveLabel(key) {
+        if (!currentSchema || !currentSchema.general || !currentSchema.general.localization) return key;
+        var loc = currentSchema.general.localization;
+        var dict = lang === "zh" ? (loc["zh-chs"] || loc["en-us"] || {}) : (loc["en-us"] || loc["zh-chs"] || {});
+        return dict[key] || key;
+      }
+
+      function buildClipBaseName() {
+        var theme = currentValues.theme || "default";
+        var seedPart = currentValues.layoutseed != null ? ("-s" + currentValues.layoutseed) : "";
+        var dur = Number(recDur.value) || 10;
+        return "ascii-" + currentSceneId + seedPart + "-" + theme + "-" + dur + "s";
+      }
+
+      function updateFfmpegCommand() {
+        var dur = Number(recDur.value) || 10;
+        var fade = dur <= 6 ? 1.0 : 1.5;
+        var offset = (dur - 2 * fade).toFixed(1).replace(/\.0$/, "");
+        var inFile = lastRecordedFilename || (buildClipBaseName() + ".webm");
+        var outBase = inFile.replace(/\.webm$/i, "");
+        var cmd;
+        if (ffmpegMode === "webp") {
+          cmd = 'ffmpeg -i "' + inFile + '" -filter_complex "[0:v]fps=18,scale=960:-2:flags=lanczos,split[a][b];[a]trim=start=' + fade + ':end=' + dur + ',setpts=PTS-STARTPTS[m];[b]trim=start=0:end=' + fade + ',setpts=PTS-STARTPTS[h];[m][h]xfade=transition=fade:duration=' + fade + ':offset=' + offset + '" -vcodec libwebp -loop 0 -preset default -an -q:v 70 "' + outBase + '-seamless.webp"';
+        } else {
+          cmd = 'ffmpeg -i "' + inFile + '" -filter_complex "[0:v]fps=30,scale=1280:-2:flags=lanczos,split[a][b];[a]trim=start=' + fade + ':end=' + dur + ',setpts=PTS-STARTPTS[m];[b]trim=start=0:end=' + fade + ',setpts=PTS-STARTPTS[h];[m][h]xfade=transition=fade:duration=' + fade + ':offset=' + offset + ',format=yuv420p" -c:v libx264 -crf 20 -movflags +faststart -an "' + outBase + '-seamless.mp4"';
+        }
+        ffmpegCmdEl.textContent = cmd;
+      }
+
+      function pushToWallpaper(partialProps) {
+        if (!iframeReady || !stage.contentWindow) return;
+        var payload = {};
+        Object.keys(partialProps).forEach(function (k) {
+          payload[k] = { value: partialProps[k] };
+        });
+        try {
+          var cw = stage.contentWindow;
+          if (cw.wallpaperPropertyListener && typeof cw.wallpaperPropertyListener.applyUserProperties === "function") {
+            cw.wallpaperPropertyListener.applyUserProperties(payload);
+          } else if (typeof cw.__applyProps === "function") {
+            cw.__applyProps(payload);
+          } else if (typeof cw.__applyOceanProps === "function") {
+            cw.__applyOceanProps(payload);
+          }
+        } catch (err) {
+          console.warn("Apply properties warning:", err);
+        }
+      }
+
+      function renderControls() {
+        propsContainer.innerHTML = "";
+        if (!currentSchema || !currentSchema.general || !currentSchema.general.properties) return;
+        var props = currentSchema.general.properties;
+        var entries = Object.keys(props)
+          .filter(function (k) {
+            var tp = props[k].type;
+            return tp === "combo" || tp === "slider" || tp === "bool";
+          })
+          .sort(function (a, b) {
+            return (props[a].order || 999) - (props[b].order || 999);
+          });
+
+        btnRandSeed.disabled = !props.layoutseed;
+
+        entries.forEach(function (key) {
+          var meta = props[key];
+          var labelText = resolveLabel(meta.text || key);
+          var val = currentValues[key];
+
+          if (meta.type === "combo") {
+            var row = document.createElement("div");
+            row.className = "prop-row";
+            var head = document.createElement("div");
+            head.className = "prop-head";
+            head.textContent = labelText;
+            var sel = document.createElement("select");
+            sel.className = "ctrl-select";
+            (meta.options || []).forEach(function (opt) {
+              var o = document.createElement("option");
+              o.value = opt.value;
+              o.textContent = resolveLabel(opt.label || opt.value);
+              if (String(val) === String(opt.value)) o.selected = true;
+              sel.appendChild(o);
+            });
+            sel.addEventListener("change", function () {
+              currentValues[key] = sel.value;
+              var patch = {}; patch[key] = sel.value;
+              pushToWallpaper(patch);
+              updateFfmpegCommand();
+            });
+            row.appendChild(head);
+            row.appendChild(sel);
+            propsContainer.appendChild(row);
+          } else if (meta.type === "slider") {
+            var sRow = document.createElement("div");
+            sRow.className = "prop-row";
+            var sHead = document.createElement("div");
+            sHead.className = "prop-head";
+            var sLabel = document.createElement("span");
+            sLabel.textContent = labelText;
+            var valWrap = document.createElement("div");
+            valWrap.className = "prop-val-wrap";
+
+            var num = document.createElement("input");
+            num.type = "number";
+            num.className = "prop-num";
+            num.min = meta.min != null ? meta.min : 0;
+            num.max = meta.max != null ? meta.max : 100;
+            num.value = val;
+
+            var range = document.createElement("input");
+            range.type = "range";
+            range.className = "ctrl-range";
+            range.min = num.min;
+            range.max = num.max;
+            range.step = 1;
+            range.value = val;
+
+            function onSliderChange(v) {
+              var clamped = Math.max(Number(range.min), Math.min(Number(range.max), Math.round(Number(v))));
+              if (isNaN(clamped)) return;
+              currentValues[key] = clamped;
+              range.value = clamped;
+              num.value = clamped;
+              var patch = {}; patch[key] = clamped;
+              pushToWallpaper(patch);
+              if (key === "layoutseed") updateFfmpegCommand();
+            }
+
+            range.addEventListener("input", function () { onSliderChange(range.value); });
+            num.addEventListener("change", function () { onSliderChange(num.value); });
+
+            valWrap.appendChild(num);
+            if (key === "layoutseed") {
+              var dice = document.createElement("button");
+              dice.type = "button";
+              dice.className = "mini-btn";
+              dice.textContent = "🎲";
+              dice.title = t("randSeed");
+              dice.addEventListener("click", function () {
+                var next = 1 + Math.floor(Math.random() * 99);
+                onSliderChange(next);
+              });
+              valWrap.appendChild(dice);
+            }
+            sHead.appendChild(sLabel);
+            sHead.appendChild(valWrap);
+            sRow.appendChild(sHead);
+            sRow.appendChild(range);
+            propsContainer.appendChild(sRow);
+          } else if (meta.type === "bool") {
+            var bRow = document.createElement("label");
+            bRow.className = "bool-row";
+            var bTxt = document.createElement("span");
+            bTxt.textContent = labelText;
+            var chk = document.createElement("input");
+            chk.type = "checkbox";
+            chk.checked = Boolean(val);
+            chk.addEventListener("change", function () {
+              currentValues[key] = chk.checked;
+              var patch = {}; patch[key] = chk.checked;
+              pushToWallpaper(patch);
+            });
+            bRow.appendChild(bTxt);
+            bRow.appendChild(chk);
+            propsContainer.appendChild(bRow);
+          }
+        });
+      }
+
+      function parseOverrideValue(raw, meta) {
+        if (meta.type === "bool") return raw === "1" || raw === "true";
+        if (meta.type === "slider") {
+          var n = Number(raw);
+          if (isNaN(n)) return meta.value;
+          return Math.max(meta.min, Math.min(meta.max, Math.round(n)));
+        }
+        return raw;
+      }
+
+      function loadScene(sceneId, overrides) {
+        stopRecordingIfActive();
+        currentSceneId = sceneId;
+        iframeReady = false;
+        lastRecordedFilename = null;
+        propsContainer.innerHTML = '<div class="status-note">Loading…</div>';
+
+        var sceneMeta = SCENES.find(function (s) { return s.id === sceneId; });
+        if (sceneMeta) document.title = sceneMeta.en.replace(/^\d+\.\s*/, "") + " · ASCII Wallpaper Studio";
+
+        fetch("./wallpapers/" + sceneId + "/project.json")
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (schema) {
+            currentSchema = schema;
+            currentValues = {};
+            defaultValues = {};
+            var props = (schema.general && schema.general.properties) || {};
+            Object.keys(props).forEach(function (k) {
+              var m = props[k];
+              if (m.type === "combo" || m.type === "slider" || m.type === "bool") {
+                defaultValues[k] = m.value;
+                currentValues[k] = (overrides && overrides[k] != null) ? parseOverrideValue(overrides[k], m) : m.value;
+              }
+            });
+            renderControls();
+            updateFfmpegCommand();
+            stage.src = "./wallpapers/" + sceneId + "/index.html";
+          })
+          .catch(function (err) {
+            propsContainer.innerHTML = '<div class="status-note">Failed to load project.json (' + err.message + '). If running from local file://, start a local server via <code>python -m http.server</code>.</div>';
+            stage.src = "./wallpapers/" + sceneId + "/index.html";
+          });
+      }
+
+      stage.addEventListener("load", function () {
+        iframeReady = true;
+        // Apply currentValues (including any URL overrides) right after engine boots
+        pushToWallpaper(currentValues);
+      });
+
+      function buildShareUrl(cleanFlag) {
+        var u = new URL(window.location.href);
+        var p = new URLSearchParams();
+        p.set("scene", currentSceneId);
+        if (cleanFlag) p.set("clean", "1");
+        Object.keys(currentValues).forEach(function (k) {
+          if (currentValues[k] !== defaultValues[k]) {
+            p.set(k, typeof currentValues[k] === "boolean" ? (currentValues[k] ? "1" : "0") : String(currentValues[k]));
+          }
+        });
+        u.search = p.toString();
+        return u.toString();
+      }
+
+      function getCanvas() {
+        try {
+          return stage.contentDocument && stage.contentDocument.querySelector("canvas");
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function stopRecordingIfActive() {
+        clearInterval(activeTimer);
+        activeTimer = null;
+        if (activeRecorder && activeRecorder.state === "recording") {
+          try { activeRecorder.stop(); } catch (e) {}
+        }
+        activeRecorder = null;
+        btnRecord.classList.remove("recording");
+        btnRecord.textContent = t("recordBtn");
+        recProgressWrap.classList.remove("active");
+        recProgressFill.style.width = "0%";
+      }
+
+      function startRecording() {
+        if (activeRecorder && activeRecorder.state === "recording") {
+          stopRecordingIfActive();
+          return;
+        }
+        var canvas = getCanvas();
+        if (!canvas || typeof canvas.captureStream !== "function" || typeof window.MediaRecorder === "undefined") {
+          showToast(t("recUnsupported"));
+          return;
+        }
+
+        var durationSec = Number(recDur.value) || 10;
+        var fps = Number(recFps.value) || 30;
+        var mimeCandidates = [
+          "video/webm;codecs=vp9",
+          "video/webm;codecs=vp8",
+          "video/webm"
+        ];
+        var mime = "";
+        for (var i = 0; i < mimeCandidates.length; i++) {
+          if (MediaRecorder.isTypeSupported(mimeCandidates[i])) { mime = mimeCandidates[i]; break; }
+        }
+
+        var stream = canvas.captureStream(fps);
+        var chunks = [];
+        var recorder;
+        try {
+          recorder = mime
+            ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 })
+            : new MediaRecorder(stream);
+        } catch (e) {
+          showToast(t("recUnsupported"));
+          return;
+        }
+
+        activeRecorder = recorder;
+        var filename = buildClipBaseName() + ".webm";
+        var startTs = performance.now();
+
+        recorder.ondataavailable = function (ev) {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+        recorder.onstop = function () {
+          clearInterval(activeTimer);
+          activeTimer = null;
+          activeRecorder = null;
+          btnRecord.classList.remove("recording");
+          btnRecord.textContent = t("recordBtn");
+          recProgressWrap.classList.remove("active");
+          recProgressFill.style.width = "0%";
+
+          if (chunks.length === 0) return;
+          var blob = new Blob(chunks, { type: mime || "video/webm" });
+          var dlUrl = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = dlUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(dlUrl); }, 4000);
+
+          lastRecordedFilename = filename;
+          updateFfmpegCommand();
+          showToast(t("recDone"));
+        };
+
+        btnRecord.classList.add("recording");
+        btnRecord.textContent = t("stopBtn");
+        recProgressWrap.classList.add("active");
+        recProgressFill.style.width = "0%";
+        recStatus.textContent = t("recRecording").replace("{cur}", "0.0").replace("{tot}", String(durationSec));
+
+        recorder.start(250);
+        activeTimer = setInterval(function () {
+          var elapsed = (performance.now() - startTs) / 1000;
+          var pct = Math.min(100, (elapsed / durationSec) * 100);
+          recProgressFill.style.width = pct.toFixed(1) + "%";
+          recStatus.textContent = t("recRecording")
+            .replace("{cur}", Math.min(durationSec, elapsed).toFixed(1))
+            .replace("{tot}", String(durationSec));
+          if (elapsed >= durationSec + 0.35 && recorder.state === "recording") {
+            recorder.stop();
+          }
+        }, 100);
+      }
+
+      // Event wiring
+      sceneSelect.addEventListener("change", function () {
+        loadScene(sceneSelect.value, {});
+      });
+
+      btnLang.addEventListener("click", function () {
+        lang = lang === "zh" ? "en" : "zh";
+        applyStaticI18n();
+      });
+
+      btnHide.addEventListener("click", function () { setPanelVisible(false); });
+      openPill.addEventListener("click", function () { setPanelVisible(true); });
+
+      btnFs.addEventListener("click", function () {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen && document.exitFullscreen();
+        }
+      });
+
+      btnRandSeed.addEventListener("click", function () {
+        if (currentValues.layoutseed == null) { showToast(t("noSeed")); return; }
+        var next = 1 + Math.floor(Math.random() * 99);
+        currentValues.layoutseed = next;
+        pushToWallpaper({ layoutseed: next });
+        renderControls();
+        updateFfmpegCommand();
+      });
+
+      btnReset.addEventListener("click", function () {
+        currentValues = Object.assign({}, defaultValues);
+        pushToWallpaper(currentValues);
+        renderControls();
+        updateFfmpegCommand();
+        showToast(t("resetDone"));
+      });
+
+      btnCopyUrl.addEventListener("click", function () {
+        var shareUrl = buildShareUrl(true);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            showToast(t("copiedUrl"));
+          });
+        } else {
+          window.prompt("Copy Clean Wallpaper URL:", shareUrl);
+        }
+      });
+
+      btnRecord.addEventListener("click", startRecording);
+      recDur.addEventListener("change", function () {
+        lastRecordedFilename = null;
+        updateFfmpegCommand();
+      });
+
+      btnSnap.addEventListener("click", function () {
+        var canvas = getCanvas();
+        if (!canvas) return;
+        try {
+          var a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = buildClipBaseName().replace(/-\d+s$/, "") + ".png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(t("snapSaved"));
+        } catch (err) {
+          showToast("Snapshot failed: " + err.message);
+        }
+      });
+
+      tabWebp.addEventListener("click", function () {
+        ffmpegMode = "webp";
+        tabWebp.classList.add("active");
+        tabMp4.classList.remove("active");
+        updateFfmpegCommand();
+      });
+      tabMp4.addEventListener("click", function () {
+        ffmpegMode = "mp4";
+        tabMp4.classList.add("active");
+        tabWebp.classList.remove("active");
+        updateFfmpegCommand();
+      });
+
+      btnCopyFfmpeg.addEventListener("click", function () {
+        var cmd = ffmpegCmdEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmd).then(function () { showToast(t("copiedCmd")); });
+        } else {
+          window.prompt("Copy ffmpeg command:", cmd);
+        }
+      });
+
+      // Hotkeys
+      window.addEventListener("keydown", function (e) {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+        var k = (e.key || "").toLowerCase();
+        if (k === "h") {
+          setPanelVisible(panel.classList.contains("collapsed"));
+        } else if (k === "f") {
+          btnFs.click();
+        } else if (k === "r") {
+          btnRandSeed.click();
+        }
+      });
+
+      // Expose test/debug handle
+      window.__studio = {
+        loadScene: loadScene,
+        getState: function () { return { scene: currentSceneId, values: Object.assign({}, currentValues), iframeReady: iframeReady }; },
+        buildShareUrl: buildShareUrl
+      };
+
+      // Boot
+      if (isCleanMode) {
+        document.body.classList.add("clean-mode");
+        setPanelVisible(false);
+      } else {
+        setPanelVisible(true);
+      }
+      applyStaticI18n();
+      loadScene(currentSceneId, pendingInitialOverrides);
+    })();
+  </script>
+</body>
+</html>
